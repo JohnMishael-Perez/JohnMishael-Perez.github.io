@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study Template — GRC Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF4D0A',
+        'on-primary': '#151515',
+        'primary-container': '#3A0A00',
+        'on-primary-container': '#FFDBD1',
+        'secondary': '#2B2A2A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#151515',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#1C1B1B',
+        'surface-container': '#212020',
+        'surface-container-high': '#2B2A2A',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#333333',
+        'outline-variant': '#474646',
+        'error': '#FF5449',
+        'on-error': '#151515',
+        'success': '#4ADE80',
+        'on-success': '#151515',
+        'warning': '#FBBF24',
+        'on-warning': '#151515',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['160px', { lineHeight: '144px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-hero-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- Shared Public Header with Contextual Back Link -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="../portfolio-home/PortfolioHome.html" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-primary hover:underline uppercase">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Portfolio</span>
+        </a>
+        <span class="text-outline-variant">|</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant uppercase">CASE STUDY TEMPLATE</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="font-mono text-mono-sm text-on-surface-variant">2026</span>
+        <a href="[GOOGLE DRIVE RESUME URL]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 border border-outline bg-surface-container-low px-3 py-1.5 rounded-sm font-label text-label-md uppercase text-on-surface hover:border-primary">
+          <span>Resume</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 md:px-12 py-12 flex flex-col gap-16">
+
+    <!-- Prominent SIMULATED PROJECT Disclaimer Banner -->
+    <div class="bg-primary-container border border-primary rounded-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">info</span>
+        <p class="font-body text-body-sm text-on-primary-container">
+          <strong class="font-mono uppercase mr-2">SIMULATED PROJECT:</strong>
+          This case study is a self-built academic and portfolio exercise using a fictional organization context. It does not represent an actual client engagement.
+        </p>
+      </div>
+      <span class="font-mono text-label-sm text-on-primary-container border border-primary px-2.5 py-1 rounded-sm uppercase whitespace-nowrap">DISCLAIMER</span>
+    </div>
+
+    <!-- A. PROJECT BRIEF -->
+    <section aria-labelledby="brief-heading" class="flex flex-col gap-8 border-b border-outline pb-12">
+      <div class="flex flex-col gap-3">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">A // PROJECT BRIEF</span>
+        <h1 id="brief-heading" class="font-headline text-display-lg uppercase text-on-surface">
+          [Case Study Title Placeholder]
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+          [Short one-sentence description of the simulated GRC engagement, target frameworks, and documentation deliverables.]
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-primary uppercase">Fictional Company Context</span>
+          <p class="font-body text-body-sm text-on-surface-variant">[Organization profile, industry sector, and system environment placeholder.]</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-primary uppercase">Project Scope</span>
+          <p class="font-body text-body-sm text-on-surface-variant">[In-scope systems, business processes, and applicable frameworks.]</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-primary uppercase">Project Objectives</span>
+          <p class="font-body text-body-sm text-on-surface-variant">[Primary goals: risk identification, control mapping, and remediation planning.]</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-primary uppercase">Assessment Boundaries</span>
+          <p class="font-body text-body-sm text-on-surface-variant">[Explicit exclusions, out-of-scope assets, and simulation assumptions.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. EXECUTIVE SUMMARY -->
+    <section aria-labelledby="exec-summary-heading" class="flex flex-col gap-8 border-b border-outline pb-12">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">B // EXECUTIVE SUMMARY</span>
+        <h2 id="exec-summary-heading" class="font-headline text-headline-lg uppercase text-on-surface">Assessment Overview &amp; Key Conclusions</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-4">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">Assessment Overview</h3>
+          <p class="font-body text-body-md text-on-surface-variant">
+            [Concise summary of the methodology used, frameworks referenced (ISO/IEC 27001 / NIST CSF), and how AI-assisted analysis supported structured documentation.]
+          </p>
+          <div class="pt-4 border-t border-outline flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-primary uppercase">Important Tradeoffs</span>
+            <p class="font-body text-body-sm text-on-surface-variant">[Summary of operational vs. security tradeoffs considered during remediation prioritization.]</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 gap-4">
+          <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-primary uppercase">Key Findings</span>
+            <p class="font-body text-body-sm text-on-surface-variant">[Placeholder for 2–3 concise, scannable findings without fabricated metrics.]</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-warning uppercase">Identified Risks</span>
+            <p class="font-body text-body-sm text-on-surface-variant">[Placeholder for primary risk themes documented in the Risk Register.]</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+            <span class="font-mono text-label-sm text-success uppercase">Recommended Actions</span>
+            <p class="font-body text-body-sm text-on-surface-variant">[Placeholder for prioritized short-term and long-term control recommendations.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. INTERACTIVE OR EMBEDDED ARTIFACTS -->
+    <section aria-labelledby="artifacts-heading" class="flex flex-col gap-8 border-b border-outline pb-12">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">C // DOCUMENTATION ARTIFACTS</span>
+        <h2 id="artifacts-heading" class="font-headline text-headline-lg uppercase text-on-surface">Deliverables &amp; Embedded Previews</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <!-- 1. Risk Register -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-5">
+          <header class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">1. Risk Register</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Asset-level risk log with likelihood, impact, and treatment decisions.</p>
+            </div>
+            <span class="font-mono text-mono-sm text-primary border border-outline px-2 py-0.5 rounded-sm">CSV / PDF</span>
+          </header>
+          <div class="bg-surface border border-outline rounded-sm p-4">
+            <p class="font-mono text-mono-sm text-on-surface-variant">[Embedded Risk Register table or PDF preview placeholder]</p>
+          </div>
+          <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline">
+            <a href="[GOOGLE DRIVE ARTIFACT URL]" target="_blank" rel="noopener noreferrer" class="font-mono text-label-md text-on-surface-variant hover:text-on-surface uppercase inline-flex items-center gap-1">
+              <span>Google Drive</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_outward</span>
+            </a>
+            <button type="button" class="inline-flex items-center gap-1.5 text-primary hover:underline font-label text-label-lg uppercase">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Download</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 2. Control Mapping (ISO/IEC 27001 & NIST CSF) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-5">
+          <header class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">2. Control Mapping</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Crosswalk aligning controls to ISO/IEC 27001 and NIST CSF.</p>
+            </div>
+            <span class="font-mono text-mono-sm text-primary border border-outline px-2 py-0.5 rounded-sm">XLSX / PDF</span>
+          </header>
+          <div class="bg-surface border border-outline rounded-sm p-4 flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-on-surface-variant">• ISO/IEC 27001 Annex A Mapping</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">• NIST Cybersecurity Framework Alignment</span>
+          </div>
+          <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline">
+            <a href="[GOOGLE DRIVE ARTIFACT URL]" target="_blank" rel="noopener noreferrer" class="font-mono text-label-md text-on-surface-variant hover:text-on-surface uppercase inline-flex items-center gap-1">
+              <span>Google Drive</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_outward</span>
+            </a>
+            <button type="button" class="inline-flex items-center gap-1.5 text-primary hover:underline font-label text-label-lg uppercase">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Download</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 3. Gap Assessment / POA&M -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-5">
+          <header class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">3. Gap Assessment / POA&amp;M</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">Plan of Action &amp; Milestones tracking control deficiencies and target dates.</p>
+            </div>
+            <span class="font-mono text-mono-sm text-primary border border-outline px-2 py-0.5 rounded-sm">PDF / CSV</span>
+          </header>
+          <div class="bg-surface border border-outline rounded-sm p-4">
+            <p class="font-mono text-mono-sm text-on-surface-variant">[Embedded Gap Assessment &amp; POA&amp;M preview placeholder]</p>
+          </div>
+          <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline">
+            <a href="[GOOGLE DRIVE ARTIFACT URL]" target="_blank" rel="noopener noreferrer" class="font-mono text-label-md text-on-surface-variant hover:text-on-surface uppercase inline-flex items-center gap-1">
+              <span>Google Drive</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_outward</span>
+            </a>
+            <button type="button" class="inline-flex items-center gap-1.5 text-primary hover:underline font-label text-label-lg uppercase">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Download</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 4. Policy or Vendor Review -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-5">
+          <header class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">4. Policy or Vendor Review</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Governance policy draft or third-party vendor security questionnaire review.</p>
+            </div>
+            <span class="font-mono text-mono-sm text-primary border border-outline px-2 py-0.5 rounded-sm">PDF / DOCX</span>
+          </header>
+          <div class="bg-surface border border-outline rounded-sm p-4">
+            <p class="font-mono text-mono-sm text-on-surface-variant">[Embedded Policy or Vendor Review document preview placeholder]</p>
+          </div>
+          <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline">
+            <a href="[GOOGLE DRIVE ARTIFACT URL]" target="_blank" rel="noopener noreferrer" class="font-mono text-label-md text-on-surface-variant hover:text-on-surface uppercase inline-flex items-center gap-1">
+              <span>Google Drive</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_outward</span>
+            </a>
+            <button type="button" class="inline-flex items-center gap-1.5 text-primary hover:underline font-label text-label-lg uppercase">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Download</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- D. REFLECTION / DECISION NOTES -->
+    <section aria-labelledby="reflection-heading" class="flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">D // ANALYTICAL NOTES</span>
+        <h2 id="reflection-heading" class="font-headline text-headline-lg uppercase text-on-surface">Reflection &amp; Decision Notes</h2>
+      </div>
+
+      <div class="bg-surface-container-low border border-outline rounded-sm p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-on-surface uppercase">Selected Risk Ratings</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">[Explanation of how likelihood and impact criteria were applied.]</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-on-surface uppercase">Reasoning Behind Recommendations</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">[Rationale for control selection and remediation sequencing.]</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-on-surface uppercase">Decisions, Tradeoffs &amp; Assumptions</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">[Key limitations of the simulated scope and resource constraints.]</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="font-title text-title-md text-on-surface uppercase">What Should Be Validated Next</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">[Evidence collection or technical testing required in a live environment.]</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+
+</body></html>

@@ -1,0 +1,29 @@
+﻿/* Generated from validated design tokens. */
+:root {
+  --c-primary: 255 77 10;
+  --c-secondary: 43 42 42;
+  --c-accent: 251 191 36;
+  --c-background: 21 21 21;
+  --c-alternate: 28 27 27;
+  --c-text: 255 255 255;
+  --c-muted: 160 160 160;
+  --c-border: 51 51 51;
+  --c-button-bg: 255 77 10;
+  --c-button-text: 21 21 21;
+  --font-heading: 'Anton', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Source Code Pro', monospace;
+  --heading-scale: 1.0;
+  --font-size-body: 14px;
+  --line-height-body: 1.5;
+  --heading-weight: 400;
+  --max-width: 1280px;
+  --section-spacing: 80px;
+  --inner-padding: 48px;
+  --card-gap: 24px;
+  --radius-card: 2px;
+  --radius-button: 2px;
+  --radius-image: 2px;
+  --border-width: 1px;
+  --container-margin: 0 auto;
+}

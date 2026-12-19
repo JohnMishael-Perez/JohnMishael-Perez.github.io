@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="panel">
+  <div class="panel-title">Section Content</div>
+  <div class="field"><label class="lbl">Heading</label><input class="inp" type="text" th:field="*{heading}" maxlength="150"></div>
+  <div class="field"><label class="lbl">Description</label><textarea class="inp" rows="2" th:field="*{description}" maxlength="2000"></textarea></div>
+
+  <div th:if="${selected.type.name() == 'IMAGE_TEXT'}">
+    <div class="panel-title">Image + Button</div>
+    <div class="field"><label class="lbl">Image (Media Library)</label>
+      <select class="inp" th:field="*{imageAssetId}">
+        <option value="">None</option>
+        <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="lbl">Alt text</label><input class="inp" type="text" th:field="*{imageAlt}" maxlength="200"></div>
+      <div class="field"><label class="lbl">Image position</label>
+        <select class="inp" th:field="*{imagePosition}"><option value="left">Left</option><option value="right">Right</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="lbl">Button label</label><input class="inp" type="text" th:field="*{button.label}" maxlength="60"></div>
+      <div class="field"><label class="lbl">Button link</label><input class="inp" type="text" th:field="*{button.href}" maxlength="500"></div>
+    </div>
+  </div>
+
+  <div th:if="${selected.type.name() == 'QUOTE'}">
+    <div class="panel-title">Quote</div>
+    <div class="field"><label class="lbl">Quote text</label><textarea class="inp" rows="3" th:field="*{quoteText}" maxlength="1000"></textarea></div>
+    <div class="field"><label class="lbl">Attribution</label><input class="inp" type="text" th:field="*{quoteAttribution}" maxlength="120"></div>
+  </div>
+
+  <div th:if="${selected.type.name() == 'CTA'}">
+    <div class="panel-title">Button</div>
+    <div class="row2">
+      <div class="field"><label class="lbl">Button label</label><input class="inp" type="text" th:field="*{button.label}" maxlength="60"></div>
+      <div class="field"><label class="lbl">Button link</label><input class="inp" type="text" th:field="*{button.href}" maxlength="500"></div>
+    </div>
+  </div>
+
+  <div th:if="${selected.type.name() == 'STATS'}">
+    <div class="panel-title">Highlight Items</div>
+    <div data-list data-prefix="stats" data-template="tpl-stat" class="flex flex-col gap-2">
+      <div th:each="st, si : *{stats}" data-item-row class="grid grid-cols-12 gap-2 items-center">
+        <input type="hidden" th:field="*{stats[__${si.index}__].id}" data-field="id">
+        <input class="inp col-span-3" type="text" placeholder="Value" th:field="*{stats[__${si.index}__].value}" data-field="value" maxlength="40">
+        <input class="inp col-span-4" type="text" placeholder="Label" th:field="*{stats[__${si.index}__].label}" data-field="label" maxlength="80">
+        <input class="inp col-span-4" type="text" placeholder="Note" th:field="*{stats[__${si.index}__].description}" data-field="description" maxlength="300">
+        <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+      </div>
+      <div><button type="button" data-add-row class="mini-btn">+ Item</button></div>
+    </div>
+    <template id="tpl-stat">
+      <div data-item-row class="grid grid-cols-12 gap-2 items-center">
+        <input type="hidden" data-field="id" value="">
+        <input class="inp col-span-3" type="text" placeholder="Value" data-field="value" maxlength="40">
+        <input class="inp col-span-4" type="text" placeholder="Label" data-field="label" maxlength="80">
+        <input class="inp col-span-4" type="text" placeholder="Note" data-field="description" maxlength="300">
+        <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+      </div>
+    </template>
+  </div>
+
+  <div th:if="${selected.type.name() == 'GALLERY'}">
+    <div class="panel-title">Gallery Images</div>
+    <div data-list data-prefix="gallery" data-template="tpl-gallery" class="flex flex-col gap-2">
+      <div th:each="g, gj : *{gallery}" data-item-row class="grid grid-cols-12 gap-2 items-center">
+        <input type="hidden" th:field="*{gallery[__${gj.index}__].id}" data-field="id">
+        <select class="inp col-span-6" th:field="*{gallery[__${gj.index}__].assetId}" data-field="assetId">
+          <option value="">Choose image...</option>
+          <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+        </select>
+        <input class="inp col-span-3" type="text" placeholder="Alt" th:field="*{gallery[__${gj.index}__].alt}" data-field="alt" maxlength="200">
+        <input class="inp col-span-2" type="text" placeholder="Caption" th:field="*{gallery[__${gj.index}__].caption}" data-field="caption" maxlength="200">
+        <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+      </div>
+      <div><button type="button" data-add-row class="mini-btn">+ Image</button></div>
+    </div>
+    <template id="tpl-gallery">
+      <div data-item-row class="grid grid-cols-12 gap-2 items-center">
+        <input type="hidden" data-field="id" value="">
+        <select class="inp col-span-6" data-field="assetId"></select>
+        <input class="inp col-span-3" type="text" placeholder="Alt" data-field="alt" maxlength="200">
+        <input class="inp col-span-2" type="text" placeholder="Caption" data-field="caption" maxlength="200">
+        <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+      </div>
+    </template>
+  </div>
+
+  <div th:if="${selected.type.name() == 'TEXT' or selected.type.name() == 'CUSTOM_BLOCKS' or selected.type.name() == 'IMAGE_TEXT'}">
+    <div class="panel-title">Content Blocks</div>
+    <div data-list data-prefix="blocks" data-template="tpl-block" class="flex flex-col gap-3">
+      <div th:each="b, bi : *{blocks}" data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
+        <input type="hidden" th:field="*{blocks[__${bi.index}__].id}" data-field="id">
+        <div class="row2">
+          <div class="field"><label class="lbl">Block type</label>
+            <select class="inp" th:field="*{blocks[__${bi.index}__].type}" data-field="type">
+              <option value="HEADING">Heading</option><option value="PARAGRAPH">Paragraph</option>
+              <option value="BULLET_LIST">Bullet list</option><option value="NUMBERED_LIST">Numbered list</option>
+              <option value="IMAGE">Image</option><option value="BUTTON">Button</option>
+              <option value="QUOTE">Quote</option><option value="DIVIDER">Divider</option>
+            </select>
+          </div>
+          <div class="field"><label class="lbl">Heading level (1-3)</label>
+            <select class="inp" th:field="*{blocks[__${bi.index}__].level}" data-field="level">
+              <option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label class="lbl">Text</label><textarea class="inp" rows="2" th:field="*{blocks[__${bi.index}__].text}" data-field="text" maxlength="2000"></textarea></div>
+        <div class="field"><label class="lbl">List items (one per line)</label>
+          <textarea class="inp" rows="2" th:name="'blocks[' + ${bi.index} + '].items'" data-field="items"
+                    th:text="${#strings.listJoin(b.items, T(java.lang.Character).toString(10))}"></textarea>
+        </div>
+        <div class="row3">
+          <div class="field"><label class="lbl">Image</label>
+            <select class="inp" th:field="*{blocks[__${bi.index}__].assetId}" data-field="assetId">
+              <option value="">None</option>
+              <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+            </select>
+          </div>
+          <div class="field"><label class="lbl">Alt / caption</label>
+            <input class="inp" type="text" placeholder="Alt" th:field="*{blocks[__${bi.index}__].alt}" data-field="alt" maxlength="200">
+            <input class="inp" type="text" placeholder="Caption" th:field="*{blocks[__${bi.index}__].caption}" data-field="caption" maxlength="200">
+          </div>
+          <div class="field"><label class="lbl">Button (label / link / style)</label>
+            <input class="inp" type="text" placeholder="Label" th:field="*{blocks[__${bi.index}__].label}" data-field="label" maxlength="60">
+            <input class="inp" type="text" placeholder="#anchor or https://" th:field="*{blocks[__${bi.index}__].href}" data-field="href" maxlength="500">
+            <select class="inp" th:field="*{blocks[__${bi.index}__].style}" data-field="style"><option value="primary">Primary</option><option value="secondary">Secondary</option></select>
+          </div>
+        </div>
+        <div><button type="button" data-remove-row class="mini-btn text-error">Remove block</button></div>
+      </div>
+      <div><button type="button" data-add-row class="mini-btn">+ Block</button></div>
+    </div>
+    <template id="tpl-block">
+      <div data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
+        <input type="hidden" data-field="id" value="">
+        <div class="row2">
+          <div class="field"><label class="lbl">Block type</label>
+            <select class="inp" data-field="type">
+              <option value="HEADING">Heading</option><option value="PARAGRAPH">Paragraph</option>
+              <option value="BULLET_LIST">Bullet list</option><option value="NUMBERED_LIST">Numbered list</option>
+              <option value="IMAGE">Image</option><option value="BUTTON">Button</option>
+              <option value="QUOTE">Quote</option><option value="DIVIDER">Divider</option>
+            </select>
+          </div>
+          <div class="field"><label class="lbl">Heading level (1-3)</label>
+            <select class="inp" data-field="level"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+          </div>
+        </div>
+        <div class="field"><label class="lbl">Text</label><textarea class="inp" rows="2" data-field="text" maxlength="2000"></textarea></div>
+        <div class="field"><label class="lbl">List items (one per line)</label><textarea class="inp" rows="2" data-field="items"></textarea></div>
+        <div class="row3">
+          <div class="field"><label class="lbl">Image</label><select class="inp" data-field="assetId"></select></div>
+          <div class="field"><label class="lbl">Alt / caption</label>
+            <input class="inp" type="text" placeholder="Alt" data-field="alt" maxlength="200">
+            <input class="inp" type="text" placeholder="Caption" data-field="caption" maxlength="200">
+          </div>
+          <div class="field"><label class="lbl">Button</label>
+            <input class="inp" type="text" placeholder="Label" data-field="label" maxlength="60">
+            <input class="inp" type="text" placeholder="#anchor or https://" data-field="href" maxlength="500">
+            <select class="inp" data-field="style"><option value="primary">Primary</option><option value="secondary">Secondary</option></select>
+          </div>
+        </div>
+        <div><button type="button" data-remove-row class="mini-btn text-error">Remove block</button></div>
+      </div>
+    </template>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Project Editor — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('editor')}"></aside>
+
+    <main class="flex-1 p-6 md:p-10 max-w-6xl flex flex-col gap-8">
+      <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-outline pb-6">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">PROJECT EDITOR</span>
+            <span th:if="${caseStudyForm.id == null}" class="bg-surface-container border border-outline text-on-surface-variant px-2 py-0.5 rounded-sm font-mono text-label-sm uppercase">New</span>
+            <span th:if="${caseStudyForm.id != null and currentStatus != null and currentStatus.name() == 'PUBLISHED'}" role="status"
+                  class="bg-surface-container border border-success text-success px-2.5 py-0.5 rounded-sm font-mono text-label-sm uppercase">Published</span>
+            <span th:if="${caseStudyForm.id != null and currentStatus != null and currentStatus.name() == 'DRAFT'}" role="status"
+                  class="bg-surface-container border border-warning text-warning px-2.5 py-0.5 rounded-sm font-mono text-label-sm uppercase">Draft</span>
+          </div>
+          <h1 class="font-headline text-headline-lg uppercase text-on-surface" th:text="${caseStudyForm.id == null ? 'Create Project Card' : 'Edit Project Card'}">Edit Project Card</h1>
+        </div>
+        <a th:href="@{/admin/content}" class="inline-flex items-center gap-2 bg-surface-container-low border border-outline text-on-surface px-4 py-2.5 rounded-sm font-label text-label-lg uppercase hover:border-primary">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Projects</span>
+        </a>
+      </header>
+
+      <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5 flex items-start gap-3">
+        <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">check_circle</span>
+        <p class="font-body text-body-sm text-on-surface" th:text="${success}">Saved.</p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <div class="xl:col-span-7 flex flex-col gap-8">
+
+      <form id="project-form" th:action="@{/admin/project-editor}" th:object="${caseStudyForm}" method="post" class="flex flex-col gap-8">
+        <input type="hidden" th:field="*{id}">
+
+        <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5">
+          <h2 class="font-title text-title-lg uppercase text-on-surface border-b border-outline pb-3">Project Card</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-2 md:col-span-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Title <span class="text-error">*</span></span>
+              <input type="text" th:field="*{title}" th:errorclass="border-error"
+                     placeholder="e.g. Risk Register — Simple Project (Simulated)"
+                     class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <p th:errors="*{title}" class="font-body text-body-sm text-error"></p>
+            </label>
+
+            <label class="flex flex-col gap-2 md:col-span-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Description <span class="text-error">*</span></span>
+              <textarea rows="3" th:field="*{summary}" th:errorclass="border-error"
+                        placeholder="Short description shown on the project card."
+                        class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+              <p th:errors="*{summary}" class="font-body text-body-sm text-error"></p>
+            </label>
+
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Category</span>
+              <input type="text" th:field="*{category}" th:errorclass="border-error"
+                     placeholder="e.g. Risk Assessment"
+                     class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <p th:errors="*{category}" class="font-body text-body-sm text-error"></p>
+            </label>
+
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Tools / Tags</span>
+              <input type="text" th:field="*{tools}" th:errorclass="border-error"
+                     placeholder="Comma-separated: ISO/IEC 27001:2022, 5x5 matrix"
+                     class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <p th:errors="*{tools}" class="font-body text-body-sm text-error"></p>
+            </label>
+
+            <label class="flex flex-col gap-2 md:col-span-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Google Drive Link <span class="text-error">*</span></span>
+              <input type="text" th:field="*{driveUrl}" th:errorclass="border-error"
+                     placeholder="https://drive.google.com/drive/folders/..."
+                     class="bg-surface border border-outline rounded-sm px-4 py-2.5 font-mono text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <p class="font-mono text-label-sm text-on-surface-variant">Must start with https://drive.google.com/ or https://docs.google.com/ (Drive folders, Drive files, Docs, Sheets, or Slides).</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Make sure your Google Drive content has the correct sharing permissions before publishing this project.</p>
+              <p th:errors="*{driveUrl}" class="font-body text-body-sm text-error"></p>
+            </label>
+
+            <label class="flex flex-col gap-2 md:col-span-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Preview Image URL (optional)</span>
+              <input type="text" th:field="*{coverImage}" th:errorclass="border-error"
+                     list="cover-image-options"
+                     placeholder="/images/preview.jpg or https://..."
+                     class="bg-surface border border-outline rounded-sm px-4 py-2.5 font-mono text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <p class="font-mono text-label-sm text-on-surface-variant">Pick an available static image (type or use the dropdown) or leave blank to use the stylized default preview block.</p>
+              <p th:errors="*{coverImage}" class="font-body text-body-sm text-error"></p>
+            </label>
+            <datalist id="cover-image-options">
+              <option th:each="image : ${availableImages}" th:value="${image}"></option>
+            </datalist>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex items-center gap-3 bg-surface border border-outline rounded-sm p-4 cursor-pointer">
+              <input type="checkbox" th:field="*{featured}"
+                     class="rounded-sm bg-surface border-outline text-primary focus:ring-primary">
+              <span class="font-label text-label-md text-on-surface uppercase">Show on homepage</span>
+            </label>
+
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Display Order</span>
+              <input type="number" th:field="*{displayOrder}" min="0"
+                     class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-outline">
+          <button type="submit" name="action" value="publish"
+                  class="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span>
+            <span>Save &amp; Publish</span>
+          </button>
+          <button type="submit" name="action" value="unpublish"
+                  class="inline-flex items-center gap-2 bg-surface-container-low border border-outline text-on-surface px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider hover:border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility_off</span>
+            <span>Save &amp; Draft</span>
+          </button>
+          <button type="submit"
+                  class="inline-flex items-center gap-2 bg-surface-container-low border border-outline text-on-surface px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider hover:border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span>Save</span>
+          </button>
+        </div>
+      </form>
+
+      <form th:if="${caseStudyForm.id != null}"
+            th:action="@{/admin/project-editor/{id}/delete(id=${caseStudyForm.id})}"
+            method="post"
+            data-confirm="Delete this project card? This cannot be undone."
+            class="pt-6 border-t border-outline">
+        <button type="submit"
+                class="inline-flex items-center gap-2 bg-surface-container-low border border-error text-error px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-error hover:text-on-error">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          <span>Delete Project</span>
+        </button>
+      </form>
+        </div>
+
+        <aside aria-label="Project Card Preview" class="xl:col-span-5 xl:sticky xl:top-6 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-outline pb-2">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">LIVE CARD PREVIEW</span>
+            <span class="font-mono text-label-sm text-on-surface-variant uppercase">Homepage style</span>
+          </div>
+
+          <article id="card-preview" aria-hidden="true"
+                   class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-6 pointer-events-none">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center bg-primary-container text-on-primary-container border border-primary px-2.5 py-1 rounded-sm uppercase">
+                  <span class="font-mono text-label-sm">PERSONAL PROJECT</span>
+                </span>
+                <span id="preview-category" class="font-mono text-mono-sm text-on-surface-variant"
+                      th:text="${#strings.isEmpty(caseStudyForm.category) ? 'GRC' : caseStudyForm.category}">GRC</span>
+              </div>
+
+              <div class="bg-surface border border-outline rounded-sm overflow-hidden">
+                <div id="preview-image-wrap" th:classappend="${#strings.isEmpty(caseStudyForm.coverImage)} ? 'hidden' : ''">
+                  <img id="preview-image" alt="" class="w-full h-40 object-cover"
+                       th:src="${#strings.isEmpty(caseStudyForm.coverImage) ? null : caseStudyForm.coverImage}">
+                </div>
+                <div id="preview-image-placeholder" class="p-4 flex flex-col gap-2"
+                     th:classappend="${!#strings.isEmpty(caseStudyForm.coverImage)} ? 'hidden' : ''">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">folder_open</span>
+                    <span class="font-mono text-label-sm text-on-surface-variant uppercase">Google Drive Folder</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-2 border-t border-outline pt-2 font-mono text-label-sm text-on-surface-variant">
+                    <span class="col-span-3">ID</span>
+                    <span class="col-span-6">RISK AREA</span>
+                    <span class="col-span-3 text-right">RATING</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-2 items-center font-body text-body-sm">
+                    <span class="col-span-3 font-mono text-primary">R-01</span>
+                    <span class="col-span-6 text-on-surface">Credential compromise</span>
+                    <span class="col-span-3 text-right text-warning font-mono text-label-sm">Critical</span>
+                  </div>
+                  <div class="grid grid-cols-12 gap-2 items-center font-body text-body-sm">
+                    <span class="col-span-3 font-mono text-primary">R-02</span>
+                    <span class="col-span-6 text-on-surface">Unpatched platform</span>
+                    <span class="col-span-3 text-right text-warning font-mono text-label-sm">Critical</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <h3 id="preview-title" class="font-title text-title-lg text-on-surface break-words"
+                    th:text="${#strings.isEmpty(caseStudyForm.title) ? 'Project title' : caseStudyForm.title}">Project title</h3>
+                <p id="preview-summary" class="font-body text-body-md text-on-surface-variant break-words"
+                   th:text="${#strings.isEmpty(caseStudyForm.summary) ? 'Project description will appear here.' : caseStudyForm.summary}">Project description will appear here.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline">
+              <div id="preview-tools" class="flex flex-wrap gap-2">
+                <span th:each="tool : ${#strings.arraySplit(caseStudyForm.tools == null ? '' : caseStudyForm.tools, ',')}"
+                      th:if="${!#strings.isEmpty(#strings.trim(tool))}"
+                      class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm"
+                      th:text="${#strings.trim(tool)}">Tool</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary uppercase">
+                  <span>Open in Google Drive</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                </span>
+                <span id="preview-updated" class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap"
+                      th:text="${currentUpdatedAt != null ? 'UPDATED ' + #temporals.format(currentUpdatedAt, 'yyyy-MM-dd') : 'UPDATED ON SAVE'}">UPDATED ON SAVE</span>
+              </div>
+              <p id="preview-link" class="font-mono text-label-sm text-on-surface-variant break-all"
+                 th:text="${#strings.isEmpty(caseStudyForm.driveUrl) ? 'No Google Drive link yet' : caseStudyForm.driveUrl}">No Google Drive link yet</p>
+            </div>
+          </article>
+
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Preview only. The card appears on the public homepage after you press
+            <span class="font-label text-on-surface">Save &amp; Publish</span> and re-run the static export.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

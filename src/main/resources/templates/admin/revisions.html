@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Revision History — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+  <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('revisions')}"></aside>
+
+  <main class="flex-1 p-6 md:p-10 max-w-6xl flex flex-col gap-8">
+    <header class="flex flex-col gap-1 border-b border-outline pb-6">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">PUBLISHING</span>
+      <h1 class="font-headline text-headline-lg uppercase text-on-surface">Revision History</h1>
+    </header>
+
+    <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5"><p class="font-body text-body-sm" th:text="${success}">Saved.</p></div>
+    <div th:if="${error}" role="alert" class="bg-surface border border-error rounded-sm p-3.5"><p class="font-body text-body-sm text-error" th:text="${error}">Error.</p></div>
+
+    <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+      Every publish creates a snapshot here. Restoring a revision copies it into the <strong>draft</strong> —
+      preview it, then publish when you are ready. The live site is untouched until you publish.
+    </p>
+
+    <div th:if="${#lists.isEmpty(revisions)}" class="bg-surface-container-low border border-dashed border-outline-variant rounded-sm p-8 text-center">
+      <p class="font-body text-body-md text-on-surface-variant">No revisions yet. Publish the website once to create the first snapshot.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(revisions)}" class="w-full border border-outline rounded-sm bg-surface-container-low overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container border-b border-outline">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase">Published At</th>
+            <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase">Sections</th>
+            <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase">Preset</th>
+            <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase">File</th>
+            <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline">
+          <tr th:each="rev : ${revisions}">
+            <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface" th:text="${rev.publishedAt() != null ? rev.publishedAt() : '—'}">-</td>
+            <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant" th:text="${rev.sectionCount()}">5</td>
+            <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant" th:text="${rev.preset() != null ? rev.preset() : '—'}">editorial</td>
+            <td class="px-4 py-3.5 font-mono text-label-sm text-on-surface-variant break-all" th:text="${rev.fileName()}">published-....json</td>
+            <td class="px-4 py-3.5 text-right">
+              <form th:action="@{/admin/revisions/restore}" method="post" class="inline"
+                    data-confirm="Restore this revision into the draft? Current draft edits will be replaced.">
+                <input type="hidden" name="fileName" th:value="${rev.fileName()}">
+                <button type="submit" class="font-label text-label-md text-primary uppercase hover:underline">Restore to Draft</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

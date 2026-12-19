@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title}">GRC Analyst Portfolio</title>
+
+  <!-- Static-site Content-Security-Policy. GitHub Pages cannot send custom
+       HTTP headers, so the exported site relies on this meta policy (same
+       directives as the local Spring Security header, minus frame-ancestors
+       which meta elements cannot enforce). Keep in sync with SecurityConfig. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+
+  <meta name="description" th:if="${seoDescription != null and seoDescription != ''}" th:content="${seoDescription}">
+  <meta property="og:title" th:if="${pageTitle != null}" th:content="${pageTitle}">
+  <meta property="og:description" th:if="${seoDescription != null and seoDescription != ''}" th:content="${seoDescription}">
+  <meta property="og:image" th:if="${seoImageUrl != null and seoImageUrl != ''}" th:content="${seoImageUrl}">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" th:href="@{/css/tailwind.css}">
+  <link rel="stylesheet" th:href="${themeHref != null ? themeHref : '/css/theme.css'}">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+</html>

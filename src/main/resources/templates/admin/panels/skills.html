@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="panel">
+  <div class="panel-title">Skills Section</div>
+  <div class="field"><label class="lbl">Eyebrow</label><input class="inp" type="text" th:field="*{skills.eyebrow}" maxlength="80"></div>
+  <div class="field"><label class="lbl">Title</label><input class="inp" type="text" th:field="*{skills.title}" maxlength="150"></div>
+  <div class="field"><label class="lbl">Introduction (optional)</label><textarea class="inp" rows="2" th:field="*{skills.intro}" maxlength="1000"></textarea></div>
+  <label class="chk"><input type="checkbox" th:field="*{skills.showLegend}"> Show level legend</label>
+
+  <div class="panel-title">Groups</div>
+  <div data-list data-prefix="skills.groups" data-template="tpl-skill-group" class="flex flex-col gap-3">
+    <div th:each="grp, gi : *{skills.groups}" data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
+      <input type="hidden" th:field="*{skills.groups[__${gi.index}__].id}" data-field="id">
+      <div class="row2">
+        <div class="field"><label class="lbl">Group name</label><input class="inp" type="text" th:field="*{skills.groups[__${gi.index}__].name}" data-field="name" maxlength="80"></div>
+        <div class="field"><label class="lbl">Display</label><select class="inp" th:field="*{skills.groups[__${gi.index}__].display}" data-field="display"><option value="chips">Chips</option><option value="rows">Rows</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="lbl">Code (e.g. 01)</label><input class="inp" type="text" th:field="*{skills.groups[__${gi.index}__].code}" data-field="code" maxlength="4"></div>
+        <div class="field"><label class="lbl">Icon (optional)</label><input class="inp" type="text" th:field="*{skills.groups[__${gi.index}__].icon}" data-field="icon" maxlength="40"></div>
+      </div>
+      <div data-list data-item-prefix="items" data-template="tpl-skill-item" class="flex flex-col gap-2 pl-3 border-l border-outline">
+        <div th:each="item, ii : *{skills.groups[__${gi.index}__].items}" data-item-row class="grid grid-cols-12 gap-2 items-center">
+          <input class="inp col-span-7" type="text" placeholder="Skill label" th:field="*{skills.groups[__${gi.index}__].items[__${ii.index}__].label}" data-field="label" maxlength="120">
+          <select class="inp col-span-4" th:field="*{skills.groups[__${gi.index}__].items[__${ii.index}__].level}" data-field="level">
+            <option value="">No level</option><option value="APPLIED">Applied</option><option value="FAMILIAR">Familiar</option><option value="LEARNING">Learning</option><option value="PLANNED">Planned</option>
+          </select>
+          <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md" aria-label="Remove skill">close</button>
+        </div>
+        <div><button type="button" data-add-row class="mini-btn">+ Skill item</button></div>
+      </div>
+      <div><button type="button" data-remove-row class="mini-btn text-error">Remove group</button></div>
+    </div>
+    <div><button type="button" data-add-row class="mini-btn">+ Add group</button></div>
+  </div>
+
+  <template id="tpl-skill-group">
+    <div data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
+      <input type="hidden" data-field="id" value="">
+      <div class="row2">
+        <div class="field"><label class="lbl">Group name</label><input class="inp" type="text" data-field="name" maxlength="80"></div>
+        <div class="field"><label class="lbl">Display</label><select class="inp" data-field="display"><option value="chips">Chips</option><option value="rows">Rows</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="lbl">Code (e.g. 01)</label><input class="inp" type="text" data-field="code" maxlength="4"></div>
+        <div class="field"><label class="lbl">Icon (optional)</label><input class="inp" type="text" data-field="icon" maxlength="40"></div>
+      </div>
+      <div data-list data-item-prefix="items" data-template="tpl-skill-item" class="flex flex-col gap-2 pl-3 border-l border-outline">
+        <div><button type="button" data-add-row class="mini-btn">+ Skill item</button></div>
+      </div>
+      <div><button type="button" data-remove-row class="mini-btn text-error">Remove group</button></div>
+    </div>
+  </template>
+
+  <template id="tpl-skill-item">
+    <div data-item-row class="grid grid-cols-12 gap-2 items-center">
+      <input class="inp col-span-7" type="text" placeholder="Skill label" data-field="label" maxlength="120">
+      <select class="inp col-span-4" data-field="level">
+        <option value="">No level</option><option value="APPLIED">Applied</option><option value="FAMILIAR">Familiar</option><option value="LEARNING">Learning</option><option value="PLANNED">Planned</option>
+      </select>
+      <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md" aria-label="Remove skill">close</button>
+    </div>
+  </template>
+</div>
+</body>
+</html>

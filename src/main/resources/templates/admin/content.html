@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Projects — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('content')}"></aside>
+
+    <main class="flex-1 p-6 md:p-10 max-w-6xl flex flex-col gap-8">
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline pb-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">PROJECTS MANAGER</span>
+          <h1 class="font-headline text-headline-lg uppercase text-on-surface">Projects</h1>
+        </div>
+        <a th:href="@{/admin/project-editor}"
+           class="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span>New Project</span>
+        </a>
+      </header>
+
+      <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5 flex items-start gap-3">
+        <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">check_circle</span>
+        <p class="font-body text-body-sm text-on-surface" th:text="${success}">Saved.</p>
+      </div>
+
+      <form method="get" th:action="@{/admin/content}" class="flex flex-col sm:flex-row gap-3">
+        <input type="text" name="q" th:value="${queryFilter}" placeholder="Search by title..."
+               class="flex-1 bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        <select name="status"
+                class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <option value="" th:selected="${statusFilter == ''}">All statuses</option>
+          <option value="PUBLISHED" th:selected="${statusFilter == 'PUBLISHED'}">Published</option>
+          <option value="DRAFT" th:selected="${statusFilter == 'DRAFT'}">Draft</option>
+        </select>
+        <button type="submit" class="bg-surface-container-low border border-outline text-on-surface px-5 py-2.5 rounded-sm font-label text-label-lg uppercase hover:border-primary">Filter</button>
+      </form>
+
+      <div th:if="${#lists.isEmpty(projects)}" class="bg-surface-container-low border border-dashed border-outline-variant rounded-sm p-8 text-center">
+        <p class="font-body text-body-md text-on-surface-variant">No projects match your filters.</p>
+      </div>
+
+      <div th:unless="${#lists.isEmpty(projects)}" class="w-full border border-outline rounded-sm bg-surface-container-low overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container border-b border-outline">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase">Title</th>
+              <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase">Category</th>
+              <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase">Status</th>
+              <th scope="col" class="px-4 py-3 font-mono text-label-md text-on-surface-variant uppercase text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            <tr th:each="project : ${projects}">
+              <td class="px-4 py-3.5 font-body text-body-md text-on-surface" th:text="${project.title()}">Title</td>
+              <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant" th:text="${project.category() != null ? project.category() : '—'}">Category</td>
+              <td class="px-4 py-3.5">
+                <span th:if="${project.status().name() == 'PUBLISHED'}" role="status"
+                      class="inline-flex items-center bg-surface-container border border-success text-success px-2.5 py-0.5 rounded-sm font-mono text-label-sm uppercase">Published</span>
+                <span th:if="${project.status().name() == 'DRAFT'}" role="status"
+                      class="inline-flex items-center bg-surface-container border border-warning text-warning px-2.5 py-0.5 rounded-sm font-mono text-label-sm uppercase">Draft</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex flex-wrap gap-3 justify-end items-center">
+                  <a th:href="@{/admin/project-editor/{id}(id=${project.id()})}"
+                     class="font-label text-label-md text-primary uppercase hover:underline">Edit</a>
+
+                  <form th:if="${project.status().name() == 'DRAFT'}"
+                        th:action="@{/admin/project-editor/{id}/publish(id=${project.id()})}" method="post" class="inline">
+                    <button type="submit" class="font-label text-label-md text-success uppercase hover:underline">Publish</button>
+                  </form>
+                  <form th:if="${project.status().name() == 'PUBLISHED'}"
+                        th:action="@{/admin/project-editor/{id}/unpublish(id=${project.id()})}" method="post" class="inline">
+                    <button type="submit" class="font-label text-label-md text-warning uppercase hover:underline">Unpublish</button>
+                  </form>
+
+                  <form th:action="@{/admin/project-editor/{id}/delete(id=${project.id()})}"
+                        method="post" class="inline"
+                        data-confirm="Delete this project? This cannot be undone.">
+                    <button type="submit" class="font-label text-label-md text-error uppercase hover:underline">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRC Analyst Portfolio (Mobile) — [FULL NAME]</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF4D0A',
+        'on-primary': '#151515',
+        'primary-container': '#3A0A00',
+        'on-primary-container': '#FFDBD1',
+        'secondary': '#2B2A2A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#151515',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#1C1B1B',
+        'surface-container': '#212020',
+        'surface-container-high': '#2B2A2A',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#333333',
+        'outline-variant': '#474646',
+        'error': '#FF5449',
+        'on-error': '#151515',
+        'success': '#4ADE80',
+        'on-success': '#151515',
+        'warning': '#FBBF24',
+        'on-warning': '#151515',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['160px', { lineHeight: '144px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-hero-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- Mobile Top Header -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="px-5 py-3 flex items-center justify-between">
+      <a href="#home" class="font-mono text-mono-sm text-on-surface uppercase tracking-widest">GRC PORTFOLIO</a>
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026</span>
+        <button type="button" aria-label="Toggle navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).toggleAttribute(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-low border border-outline rounded-sm text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" hidden aria-label="Mobile Navigation" class="border-t border-outline bg-surface-container-low px-5 py-4 flex flex-col gap-3">
+      <a href="#home" class="font-label text-label-lg uppercase text-primary py-1">Home</a>
+      <a href="#projects" class="font-label text-label-lg uppercase text-on-surface py-1">Projects</a>
+      <a href="#skills" class="font-label text-label-lg uppercase text-on-surface py-1">Skills</a>
+      <a href="#background" class="font-label text-label-lg uppercase text-on-surface py-1">Background</a>
+      <a href="#contact" class="font-label text-label-lg uppercase text-on-surface py-1">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Mobile Hero Section (No horizontal overflow, clear reading order) -->
+    <section id="home" class="px-5 pt-6 pb-10 border-b border-outline flex flex-col gap-6">
+      <div class="flex items-center justify-between text-on-surface-variant">
+        <span class="font-mono text-label-sm uppercase">Governance. Risk. Compliance.</span>
+        <span class="font-mono text-label-sm text-primary uppercase">2026</span>
+      </div>
+
+      <!-- Oversized Condensed Orange Typography (Mobile Scale) -->
+      <div class="text-center py-2">
+        <h1 class="font-display text-display-hero-mobile uppercase text-primary leading-none tracking-tight">
+          GRC ANALYST<br>PORTFOLIO
+        </h1>
+      </div>
+
+      <!-- Central Replaceable Portrait Placeholder -->
+      <div class="w-full aspect-[3/4] max-w-xs mx-auto bg-surface-container border border-outline-variant rounded-sm p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase">FRAME // 01</span>
+          <span class="font-mono text-label-sm text-primary uppercase">PORTRAIT</span>
+        </div>
+        <div class="flex flex-col items-center justify-center text-center gap-2 my-auto py-8 border border-dashed border-outline-variant rounded-sm bg-surface-container-low">
+          <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">person</span>
+          <span class="font-label text-label-md text-on-surface uppercase">Portrait Placeholder</span>
+          <span class="font-body text-body-sm text-on-surface-variant px-4">Replaceable professional photo</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-outline">
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase">PRESENTED BY</span>
+          <span class="font-mono text-label-sm text-on-surface uppercase">[FULL NAME]</span>
+        </div>
+      </div>
+
+      <!-- Repositioned GRC Artifact Previews (Stacked cleanly below portrait on mobile) -->
+      <div class="grid grid-cols-1 gap-3">
+        <div class="bg-surface-container-low border border-outline rounded-sm p-3.5">
+          <div class="flex items-center justify-between border-b border-outline pb-2 mb-2">
+            <span class="font-mono text-mono-sm text-on-surface uppercase">RISK REGISTER</span>
+            <span class="font-mono text-label-sm text-primary">LOG-01</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Structured risk scoring, likelihood, and treatment tracking preview.</p>
+        </div>
+        <div class="bg-surface-container-low border border-outline rounded-sm p-3.5">
+          <div class="flex items-center justify-between border-b border-outline pb-2 mb-2">
+            <span class="font-mono text-mono-sm text-on-surface uppercase">CONTROL MAPPING</span>
+            <span class="font-mono text-label-sm text-primary">ISO / NIST</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">ISO/IEC 27001 &amp; NIST CSF control alignment preview.</p>
+        </div>
+      </div>
+
+      <!-- Summary & Touch-Friendly CTAs -->
+      <div class="flex flex-col gap-4 pt-2 border-t border-outline">
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          An aspiring GRC professional focused on risk assessment, security controls, and compliance documentation. Building practical, AI-assisted GRC projects through structured analysis and documented decision-making.
+        </p>
+        <div class="flex flex-col gap-3">
+          <a href="#projects" class="w-full text-center bg-primary text-on-primary py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider">VIEW PROJECTS</a>
+          <a href="[GOOGLE DRIVE RESUME URL]" class="w-full text-center bg-surface-container-low border border-outline text-on-surface py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider">DOWNLOAD RESUME</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Projects Section -->
+    <section id="projects" class="px-5 py-10 border-b border-outline flex flex-col gap-5">
+      <h2 class="font-headline text-headline-lg-mobile uppercase text-on-surface">Projects &amp; Case Studies</h2>
+      <article class="bg-surface-container-low border border-dashed border-outline-variant rounded-sm p-5 flex flex-col gap-3">
+        <span class="font-mono text-label-sm text-primary uppercase">SIMULATED PROJECT</span>
+        <h3 class="font-title text-title-md text-on-surface">[Case Study Slot — Upcoming]</h3>
+        <p class="font-body text-body-sm text-on-surface-variant">Reserved for upcoming GRC documentation and analysis.</p>
+      </article>
+      <div class="bg-surface-container-low border border-outline rounded-sm p-4">
+        <h3 class="font-title text-title-md uppercase text-on-surface mb-2">WHAT EACH CASE STUDY INCLUDES</h3>
+        <ul class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
+          <li>• Risk Register</li>
+          <li>• Control Mapping (ISO 27001 / NIST CSF)</li>
+          <li>• Gap Assessment / POA&amp;M</li>
+          <li>• Policy or Vendor Review</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Mobile Skills & Contact -->
+    <section id="skills" class="px-5 py-10 border-b border-outline flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg-mobile uppercase text-on-surface">Skills &amp; Frameworks</h2>
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-surface-container-low border border-outline px-3 py-1.5 rounded-sm font-body text-body-sm">ISO/IEC 27001</span>
+        <span class="bg-surface-container-low border border-outline px-3 py-1.5 rounded-sm font-body text-body-sm">NIST CSF</span>
+        <span class="bg-surface-container-low border border-outline px-3 py-1.5 rounded-sm font-body text-body-sm">Risk Register</span>
+        <span class="bg-surface-container-low border border-outline px-3 py-1.5 rounded-sm font-body text-body-sm">AI Governance</span>
+      </div>
+    </section>
+
+    <section id="contact" class="px-5 py-10 flex flex-col gap-4">
+      <h2 class="font-headline text-headline-lg-mobile uppercase text-on-surface">Resume &amp; Contact</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">[EMAIL ADDRESS] · [LINKEDIN URL] · [GITHUB URL]</p>
+      <a href="[GOOGLE DRIVE RESUME URL]" class="w-full text-center bg-primary text-on-primary py-3.5 rounded-sm font-label text-label-lg uppercase">Download Resume PDF</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-outline px-5 py-6 flex items-center justify-between text-on-surface-variant">
+    <span class="font-mono text-label-sm uppercase">[FULL NAME]</span>
+    <span class="font-mono text-label-sm uppercase inline-flex items-center gap-1">
+      <span>2026</span>
+      <a href="../admin-login/AdminLogin.html" aria-label="Owner sign in" class="inline-flex items-center justify-center w-7 h-7 text-on-surface-variant hover:text-primary transition-colors duration-state-change">//</a>
+      <span>GRC</span>
+    </span>
+  </footer>
+
+
+
+</body></html>

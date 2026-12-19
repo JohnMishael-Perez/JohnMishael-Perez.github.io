@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('403 — Forbidden')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col items-center justify-center px-6 py-16">
+    <div class="max-w-2xl w-full flex flex-col items-center gap-6 text-center">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">ERROR // 403</span>
+      <p class="font-display text-display-lg-mobile md:text-display-lg text-primary uppercase leading-none">Forbidden</p>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+        You do not have permission to access this page.
+      </p>
+      <a th:href="@{/}"
+         class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm uppercase tracking-wider font-label text-label-lg hover:bg-on-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Portfolio</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

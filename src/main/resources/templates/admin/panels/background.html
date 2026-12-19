@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="panel">
+  <div class="panel-title">Background Section</div>
+  <div class="field"><label class="lbl">Eyebrow</label><input class="inp" type="text" th:field="*{background.eyebrow}" maxlength="80"></div>
+  <div class="field"><label class="lbl">Title</label><input class="inp" type="text" th:field="*{background.title}" maxlength="150"></div>
+
+  <div class="panel-title">Cards</div>
+  <div data-list data-prefix="background.cards" data-template="tpl-bg-card" class="flex flex-col gap-3">
+    <div th:each="card, ci : *{background.cards}" data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
+      <input type="hidden" th:field="*{background.cards[__${ci.index}__].id}" data-field="id">
+      <div class="row3">
+        <div class="field"><label class="lbl">Badge</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].badge}" data-field="badge" maxlength="8"></div>
+        <div class="field"><label class="lbl">Title</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].title}" data-field="title" maxlength="120"></div>
+        <div class="field"><label class="lbl">Style</label><select class="inp" th:field="*{background.cards[__${ci.index}__].style}" data-field="style"><option value="list">List</option><option value="stacked">Stacked</option></select></div>
+      </div>
+      <div class="field"><label class="lbl">Icon (Material Symbols name)</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].icon}" data-field="icon" maxlength="40"></div>
+      <div data-list data-item-prefix="entries" data-template="tpl-bg-entry" class="flex flex-col gap-2 pl-3 border-l border-outline">
+        <div th:each="entry, ei : *{background.cards[__${ci.index}__].entries}" data-item-row class="border border-outline rounded-sm p-2 flex flex-col gap-2">
+          <div class="row2">
+            <div class="field"><label class="lbl">Label (optional)</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].label}" data-field="label" maxlength="80"></div>
+            <div class="field"><label class="lbl">Heading</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].heading}" data-field="heading" maxlength="150"></div>
+          </div>
+          <div class="field"><label class="lbl">Body text</label><textarea class="inp" rows="2" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].body}" data-field="body" maxlength="500"></textarea></div>
+          <div class="row2">
+            <div class="field"><label class="lbl">Badge (optional)</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].badge}" data-field="badge" maxlength="60"></div>
+            <div class="flex items-end"><button type="button" data-remove-row class="mini-btn text-error">Remove entry</button></div>
+          </div>
+        </div>
+        <div><button type="button" data-add-row class="mini-btn">+ Entry</button></div>
+      </div>
+      <div><button type="button" data-remove-row class="mini-btn text-error">Remove card</button></div>
+    </div>
+    <div><button type="button" data-add-row class="mini-btn">+ Add card</button></div>
+  </div>
+
+  <template id="tpl-bg-card">
+    <div data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
+      <input type="hidden" data-field="id" value="">
+      <div class="row3">
+        <div class="field"><label class="lbl">Badge</label><input class="inp" type="text" data-field="badge" maxlength="8"></div>
+        <div class="field"><label class="lbl">Title</label><input class="inp" type="text" data-field="title" maxlength="120"></div>
+        <div class="field"><label class="lbl">Style</label><select class="inp" data-field="style"><option value="list">List</option><option value="stacked">Stacked</option></select></div>
+      </div>
+      <div class="field"><label class="lbl">Icon (Material Symbols name)</label><input class="inp" type="text" data-field="icon" maxlength="40"></div>
+      <div data-list data-item-prefix="entries" data-template="tpl-bg-entry" class="flex flex-col gap-2 pl-3 border-l border-outline">
+        <div><button type="button" data-add-row class="mini-btn">+ Entry</button></div>
+      </div>
+      <div><button type="button" data-remove-row class="mini-btn text-error">Remove card</button></div>
+    </div>
+  </template>
+
+  <template id="tpl-bg-entry">
+    <div data-item-row class="border border-outline rounded-sm p-2 flex flex-col gap-2">
+      <div class="row2">
+        <div class="field"><label class="lbl">Label (optional)</label><input class="inp" type="text" data-field="label" maxlength="80"></div>
+        <div class="field"><label class="lbl">Heading</label><input class="inp" type="text" data-field="heading" maxlength="150"></div>
+      </div>
+      <div class="field"><label class="lbl">Body text</label><textarea class="inp" rows="2" data-field="body" maxlength="500"></textarea></div>
+      <div class="row2">
+        <div class="field"><label class="lbl">Badge (optional)</label><input class="inp" type="text" data-field="badge" maxlength="60"></div>
+        <div class="flex items-end"><button type="button" data-remove-row class="mini-btn text-error">Remove entry</button></div>
+      </div>
+    </div>
+  </template>
+</div>
+</body>
+</html>

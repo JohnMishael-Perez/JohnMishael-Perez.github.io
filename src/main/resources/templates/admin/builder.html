@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Website Builder — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col">
+
+  <header class="border-b border-outline px-5 py-3 flex flex-wrap items-center justify-between gap-3 bg-surface-container-low">
+    <div class="flex items-center gap-4 flex-wrap">
+      <a th:href="@{/admin/dashboard}" class="font-mono text-mono-sm text-on-surface-variant hover:text-primary uppercase">← Overview</a>
+      <span class="font-headline text-headline-md uppercase text-on-surface">Website Builder</span>
+      <span th:if="${dirty}" class="font-mono text-label-sm text-warning uppercase">Draft has unpublished changes</span>
+      <span th:unless="${dirty}" class="font-mono text-label-sm text-success uppercase">Draft matches published</span>
+    </div>
+    <div class="flex items-center gap-4 flex-wrap">
+      <span id="save-status" class="font-mono text-label-sm uppercase text-on-surface-variant">Ready</span>
+      <a th:href="@{/admin/preview}" target="_blank" rel="noopener" class="font-label text-label-md text-primary uppercase hover:underline">Open preview</a>
+      <a th:href="@{/admin/publishing}" class="font-label text-label-md text-primary uppercase hover:underline">Publish…</a>
+    </div>
+  </header>
+
+  <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+
+    <!-- LEFT: structure -->
+    <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-outline p-4 flex flex-col gap-4 overflow-y-auto lg:max-h-[85vh]">
+      <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-2.5"><p class="font-body text-body-sm" th:text="${success}">Saved.</p></div>
+      <div th:if="${error}" role="alert" class="bg-surface border border-error rounded-sm p-2.5"><p class="font-body text-body-sm text-error" th:text="${error}">Error.</p></div>
+
+      <form th:action="@{/admin/builder/sections/add}" method="post" class="flex gap-2 items-center">
+        <select name="type" class="inp flex-1">
+          <option th:each="t : ${addableTypes}" th:value="${t.name()}" th:text="${t.displayName}">Text Section</option>
+        </select>
+        <button type="submit" class="site-btn bg-primary text-on-primary px-3 py-2 rounded-sm font-label text-label-md uppercase whitespace-nowrap">+ Add</button>
+      </form>
+
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase tracking-widest">Sections</span>
+        <div th:each="sec : ${site.sections}" class="border rounded-sm p-2.5 flex flex-col gap-2"
+             th:classappend="${selectedId == sec.id} ? ' border-primary bg-surface-container' : ' border-outline bg-surface-container-low'">
+          <div class="flex items-center justify-between gap-2">
+            <a th:href="@{/admin/builder(section=${sec.id})}" class="font-label text-label-md uppercase hover:underline"
+               th:classappend="${selectedId == sec.id} ? ' text-primary' : ' text-on-surface'">
+              <span th:text="${sec.label}">Section</span>
+            </a>
+            <span th:unless="${sec.visible}" class="font-mono text-label-sm text-warning uppercase">Hidden</span>
+          </div>
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase" th:text="${sec.type.name()} + ' · #' + ${sec.id}">TYPE · #id</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <form th:action="@{/admin/builder/sections/{id}/move(id=${sec.id})}" method="post"><input type="hidden" name="dir" value="up"><button class="mini-btn" title="Move up">↑</button></form>
+            <form th:action="@{/admin/builder/sections/{id}/move(id=${sec.id})}" method="post"><input type="hidden" name="dir" value="down"><button class="mini-btn" title="Move down">↓</button></form>
+            <form th:action="@{/admin/builder/sections/{id}/toggle(id=${sec.id})}" method="post"><button class="mini-btn" title="Show / hide"><span class="material-symbols-outlined text-body-md align-middle" th:text="${sec.visible} ? 'visibility' : 'visibility_off'">visibility</span></button></form>
+            <form th:action="@{/admin/builder/sections/{id}/duplicate(id=${sec.id})}" method="post"><button class="mini-btn" title="Duplicate">Duplicate</button></form>
+            <form th:action="@{/admin/builder/sections/{id}/delete(id=${sec.id})}" method="post" data-confirm="Delete this section? Its navigation links will be removed too."><button class="mini-btn text-error" title="Delete">Delete</button></form>
+          </div>
+          <form th:action="@{/admin/builder/sections/{id}/rename(id=${sec.id})}" method="post" class="flex gap-1.5">
+            <input class="inp" type="text" name="label" th:value="${sec.label}" maxlength="60" placeholder="Editor name">
+            <button class="mini-btn" title="Rename">Rename</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-2 border-t border-outline">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase tracking-widest">Global</span>
+        <a th:href="@{/admin/builder(section='__header')}" class="font-label text-label-md uppercase hover:underline"
+           th:classappend="${headerSelected} ? ' text-primary' : ' text-on-surface'">Header &amp; Navigation</a>
+        <a th:href="@{/admin/builder(section='__footer')}" class="font-label text-label-md uppercase hover:underline"
+           th:classappend="${footerSelected} ? ' text-primary' : ' text-on-surface'">Footer</a>
+      </div>
+    </aside>
+
+    <!-- CENTER: live preview -->
+    <section class="lg:col-span-6 p-4 flex flex-col gap-3 min-h-0 border-b lg:border-b-0 border-outline">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" data-device="desktop" class="mini-btn border-primary text-primary">Desktop</button>
+        <button type="button" data-device="tablet" class="mini-btn">Tablet</button>
+        <button type="button" data-device="mobile" class="mini-btn">Mobile</button>
+        <span class="font-mono text-label-sm text-on-surface-variant ml-2">Live draft preview — nothing is public until you publish.</span>
+      </div>
+      <div id="preview-wrap" class="preview-desktop flex-1 border border-outline rounded-sm overflow-auto bg-surface-container">
+        <iframe id="preview-frame" class="preview-frame" th:src="@{/admin/preview}" title="Live website preview"></iframe>
+      </div>
+    </section>
+
+    <!-- RIGHT: properties -->
+    <aside class="lg:col-span-3 p-4 flex flex-col gap-3 overflow-y-auto lg:max-h-[85vh]">
+      <div th:if="${errors}" role="alert" class="bg-surface border border-error rounded-sm p-2.5">
+        <ul class="list-disc pl-5 font-body text-body-sm text-error">
+          <li th:each="e : ${errors}" th:text="${e}">Error</li>
+        </ul>
+      </div>
+      <form th:if="${headerSelected}" th:action="@{/admin/builder/header}" th:object="${headerForm}" method="post" class="flex flex-col">
+        <div class="panel-title">Header &amp; Navigation</div>
+        <div class="field"><label class="lbl">Brand text</label><input class="inp" type="text" th:field="*{brandText}" maxlength="60"></div>
+        <div class="field"><label class="lbl">Tagline</label><input class="inp" type="text" th:field="*{tagline}" maxlength="120"></div>
+        <label class="chk"><input type="checkbox" th:field="*{showTagline}"> Show tagline</label>
+        <label class="chk"><input type="checkbox" th:field="*{showYear}"> Show year badge</label>
+        <div class="field"><label class="lbl">Logo image (optional)</label>
+          <select class="inp" th:field="*{logoAssetId}">
+            <option value="">None</option>
+            <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+          </select>
+        </div>
+        <div class="panel-title">Navigation Items</div>
+        <p class="font-mono text-label-sm text-on-surface-variant">Use #anchors (e.g. #projects) or https:// links.</p>
+        <div data-list data-prefix="nav" data-template="tpl-bld-nav" class="flex flex-col gap-2">
+          <div th:each="item, ni : *{nav}" data-item-row class="grid grid-cols-12 gap-1.5 items-center">
+            <input type="hidden" th:field="*{nav[__${ni.index}__].id}" data-field="id">
+            <input class="inp col-span-4" type="text" placeholder="Label" th:field="*{nav[__${ni.index}__].label}" data-field="label" maxlength="40">
+            <input class="inp col-span-5" type="text" placeholder="#anchor / https://" th:field="*{nav[__${ni.index}__].href}" data-field="href" maxlength="500">
+            <label class="chk col-span-2 mb-0"><input type="checkbox" th:checked="${item.visible}" data-field="visible"> Show</label>
+            <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+          </div>
+          <div><button type="button" data-add-row class="mini-btn">+ Item</button></div>
+        </div>
+        <template id="tpl-bld-nav">
+          <div data-item-row class="grid grid-cols-12 gap-1.5 items-center">
+            <input type="hidden" data-field="id" value="">
+            <input class="inp col-span-4" type="text" placeholder="Label" data-field="label" maxlength="40">
+            <input class="inp col-span-5" type="text" placeholder="#anchor / https://" data-field="href" maxlength="500">
+            <label class="chk col-span-2 mb-0"><input type="checkbox" data-field="visible" checked> Show</label>
+            <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+          </div>
+        </template>
+        <button type="submit" class="site-btn bg-primary text-on-primary px-4 py-2 rounded-sm font-label text-label-lg uppercase tracking-wider mt-3">Save Draft</button>
+      </form>
+      <form th:if="${footerSelected}" th:action="@{/admin/builder/footer}" th:object="${footerForm}" method="post" class="flex flex-col">
+        <div class="panel-title">Footer</div>
+        <label class="chk"><input type="checkbox" th:field="*{visible}"> Show footer</label>
+        <div class="field"><label class="lbl">Brand text</label><input class="inp" type="text" th:field="*{brandText}" maxlength="120"></div>
+        <div class="field"><label class="lbl">Copyright text (optional, {year} token supported)</label><input class="inp" type="text" th:field="*{copyrightText}" maxlength="200"></div>
+        <div class="field"><label class="lbl">Tagline</label><input class="inp" type="text" th:field="*{tagline}" maxlength="120"></div>
+        <div class="field"><label class="lbl">Background</label>
+          <select class="inp" th:field="*{backgroundToken}"><option value="background">Main background</option><option value="alternate">Alternate background</option></select>
+        </div>
+        <label class="chk"><input type="checkbox" th:field="*{showYear}"> Show year</label>
+        <label class="chk"><input type="checkbox" th:field="*{showTagline}"> Show tagline</label>
+        <label class="chk"><input type="checkbox" th:field="*{showLinks}"> Show links</label>
+        <div class="panel-title">Footer Links</div>
+        <div data-list data-prefix="links" data-template="tpl-bld-flink" class="flex flex-col gap-2">
+          <div th:each="link, fi : *{links}" data-item-row class="grid grid-cols-12 gap-1.5 items-center">
+            <input type="hidden" th:field="*{links[__${fi.index}__].id}" data-field="id">
+            <input class="inp col-span-4" type="text" placeholder="Label" th:field="*{links[__${fi.index}__].label}" data-field="label" maxlength="60">
+            <input class="inp col-span-5" type="text" placeholder="#anchor / https:// / mailto:" th:field="*{links[__${fi.index}__].href}" data-field="href" maxlength="500">
+            <input type="hidden" th:field="*{links[__${fi.index}__].icon}" data-field="icon">
+            <input type="hidden" th:field="*{links[__${fi.index}__].kind}" data-field="kind">
+            <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+          </div>
+          <div><button type="button" data-add-row class="mini-btn">+ Link</button></div>
+        </div>
+        <template id="tpl-bld-flink">
+          <div data-item-row class="grid grid-cols-12 gap-1.5 items-center">
+            <input type="hidden" data-field="id" value="">
+            <input class="inp col-span-4" type="text" placeholder="Label" data-field="label" maxlength="60">
+            <input class="inp col-span-5" type="text" placeholder="#anchor / https:// / mailto:" data-field="href" maxlength="500">
+            <input type="hidden" data-field="icon" value="">
+            <input type="hidden" data-field="kind" value="">
+            <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+          </div>
+        </template>
+        <button type="submit" class="site-btn bg-primary text-on-primary px-4 py-2 rounded-sm font-label text-label-lg uppercase tracking-wider mt-3">Save Draft</button>
+      </form>
+      <div th:if="${!headerSelected and !footerSelected and selected == null}" class="font-body text-body-sm text-on-surface-variant">
+        Select a section on the left, or add a new one.
+      </div>
+
+      <form th:if="${!headerSelected and !footerSelected and selected != null}"
+            id="section-form" th:action="@{/admin/builder/sections/{id}(id=${selected.id})}"
+            th:attr="data-autosave-url=@{/admin/builder/sections/{id}/autosave(id=${selected.id})}"
+            th:object="${selected}" method="post" class="flex flex-col">
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{type}">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-headline-md uppercase text-on-surface" th:text="${selected.label}">Section</span>
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase" th:text="${selected.type.name()}">TYPE</span>
+        </div>
+        <ul id="save-errors" class="hidden list-disc pl-5 font-body text-body-sm text-error mt-2"></ul>
+
+        <div class="panel-title">Section Settings</div>
+        <div class="field"><label class="lbl">Section name (shown in the structure list)</label><input class="inp" type="text" th:field="*{label}" maxlength="60"></div>
+        <div class="row2">
+          <div class="field"><label class="lbl">Layout</label>
+            <select class="inp" th:field="*{layout}">
+              <option value="default">Default</option><option value="editorial">Editorial</option><option value="centered">Centered</option><option value="split">Split</option><option value="compact">Compact</option>
+            </select>
+          </div>
+          <div class="field"><label class="lbl">Background</label>
+            <select class="inp" th:field="*{backgroundToken}"><option value="background">Main background</option><option value="alternate">Alternate background</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label class="lbl">Text alignment</label>
+            <select class="inp" th:field="*{textAlign}"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+          </div>
+          <div class="field"><label class="lbl">Visibility</label>
+            <label class="chk mt-2"><input type="checkbox" th:field="*{visible}"> Section visible</label>
+          </div>
+        </div>
+
+        <th:block th:switch="${selected.type.name()}">
+          <th:block th:case="'HERO'"><th:block th:replace="~{admin/panels/hero :: panel}"></th:block></th:block>
+          <th:block th:case="'PROJECTS'"><th:block th:replace="~{admin/panels/projects :: panel}"></th:block></th:block>
+          <th:block th:case="'SKILLS'"><th:block th:replace="~{admin/panels/skills :: panel}"></th:block></th:block>
+          <th:block th:case="'CATEGORY_LIST'"><th:block th:replace="~{admin/panels/skills :: panel}"></th:block></th:block>
+          <th:block th:case="'BACKGROUND'"><th:block th:replace="~{admin/panels/background :: panel}"></th:block></th:block>
+          <th:block th:case="'CONTACT'"><th:block th:replace="~{admin/panels/contact :: panel}"></th:block></th:block>
+          <th:block th:case="'TEXT'"><th:block th:replace="~{admin/panels/generic :: panel}"></th:block></th:block>
+          <th:block th:case="'IMAGE_TEXT'"><th:block th:replace="~{admin/panels/generic :: panel}"></th:block></th:block>
+          <th:block th:case="'GALLERY'"><th:block th:replace="~{admin/panels/generic :: panel}"></th:block></th:block>
+          <th:block th:case="'STATS'"><th:block th:replace="~{admin/panels/generic :: panel}"></th:block></th:block>
+          <th:block th:case="'QUOTE'"><th:block th:replace="~{admin/panels/generic :: panel}"></th:block></th:block>
+          <th:block th:case="'CTA'"><th:block th:replace="~{admin/panels/generic :: panel}"></th:block></th:block>
+          <th:block th:case="'CUSTOM_BLOCKS'"><th:block th:replace="~{admin/panels/generic :: panel}"></th:block></th:block>
+        </th:block>
+
+        <div class="flex items-center justify-between gap-3 pt-3 mt-3 border-t border-outline">
+          <span class="font-mono text-label-sm text-on-surface-variant">Changes auto-save to the draft.</span>
+          <button type="submit" class="site-btn bg-primary text-on-primary px-4 py-2 rounded-sm font-label text-label-lg uppercase tracking-wider">Save Draft</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</div>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/builder.js}"></script>
+</body>
+</html>

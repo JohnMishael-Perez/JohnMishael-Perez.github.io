@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — GRC Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF4D0A',
+        'on-primary': '#151515',
+        'primary-container': '#3A0A00',
+        'on-primary-container': '#FFDBD1',
+        'secondary': '#2B2A2A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#151515',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#1C1B1B',
+        'surface-container': '#212020',
+        'surface-container-high': '#2B2A2A',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#333333',
+        'outline-variant': '#474646',
+        'error': '#FF5449',
+        'on-error': '#151515',
+        'success': '#4ADE80',
+        'on-success': '#151515',
+        'warning': '#FBBF24',
+        'on-warning': '#151515',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['160px', { lineHeight: '144px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-hero-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col justify-between px-6 py-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Bar -->
+    <header class="max-w-7xl w-full mx-auto flex items-center justify-between">
+      <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">GRC PORTFOLIO // ADMIN</span>
+      <a href="../portfolio-home/PortfolioHome.html" class="font-mono text-mono-sm text-primary hover:underline uppercase">Return to Public Site</a>
+    </header>
+
+    <!-- Centered Single Card Auth -->
+    <main class="w-full max-w-md mx-auto my-12">
+      <div class="bg-surface-container-low border border-outline rounded-sm p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline pb-5">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">OWNER ACCESS</span>
+          <h1 class="font-headline text-headline-lg uppercase text-on-surface">Admin Sign In</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Manage portfolio copy, Google Drive links, and simulated GRC case studies.
+          </p>
+        </div>
+
+        <!-- Generic Non-Enumerating Auth Error Alert (hidden by default) -->
+        <div id="auth-error" hidden role="alert" class="bg-surface border border-error rounded-sm p-3.5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-error text-title-md shrink-0" aria-hidden="true">error</span>
+          <p class="font-body text-body-sm text-on-surface">Invalid credentials or verification code. Please try again.</p>
+        </div>
+
+        <form class="flex flex-col gap-5" onsubmit="return false;">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase tracking-wider">Email or Username</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-md pointer-events-none" aria-hidden="true">person</span>
+              <input type="text" autocomplete="username" placeholder="owner@domain.com" class="w-full bg-surface border border-outline rounded-sm pl-10 pr-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase tracking-wider">Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full bg-surface border border-outline rounded-sm pl-10 pr-12 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" aria-label="Toggle password visibility" onclick="var p = document.getElementById(&#39;admin-password&#39;); p.type = p.type === &#39;password&#39; ? &#39;text&#39; : &#39;password&#39;;" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Optional Multi-Factor Authentication (MFA) Code -->
+          <label class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface uppercase tracking-wider">Authenticator Code (MFA)</span>
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase">Optional</span>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-md pointer-events-none" aria-hidden="true">verified_user</span>
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit verification code" class="w-full bg-surface border border-outline rounded-sm pl-10 pr-4 py-3 font-mono text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </label>
+
+          <a href="../admin-dashboard/AdminDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3.5 rounded-sm uppercase tracking-wider hover:bg-on-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Admin Panel</span>
+          </a>
+        </form>
+
+        <p class="font-mono text-label-sm text-on-surface-variant border-t border-outline pt-4">
+          Security Note: Protected routes (/admin, /admin/dashboard, /admin/projects, /admin/content) require server-side auth, MFA, rate limiting, CSRF, and HttpOnly/Secure/SameSite sessions in Java 25.
+        </p>
+      </div>
+    </main>
+
+    <footer class="max-w-7xl w-full mx-auto text-center">
+      <span class="font-mono text-label-sm text-on-surface-variant uppercase">Private Owner Control Panel · Not Listed in Public Navigation</span>
+    </footer>
+  </div>
+
+
+
+</body></html>

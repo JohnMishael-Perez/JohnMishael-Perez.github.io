@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Publishing Status — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+  <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('publishing')}"></aside>
+
+  <main class="flex-1 p-6 md:p-10 max-w-6xl flex flex-col gap-8">
+    <header class="flex flex-col gap-1 border-b border-outline pb-6">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">PUBLISHING</span>
+      <h1 class="font-headline text-headline-lg uppercase text-on-surface">Publishing Status</h1>
+    </header>
+
+    <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5"><p class="font-body text-body-sm" th:text="${success}">Saved.</p></div>
+    <div th:if="${error}" role="alert" class="bg-surface border border-error rounded-sm p-3.5"><p class="font-body text-body-sm text-error" th:text="${error}">Error.</p></div>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Draft (working copy)</span>
+        <span class="font-mono text-mono-sm text-on-surface" th:text="${draftMeta.updatedAt}">-</span>
+        <span th:if="${dirty}" class="font-mono text-label-sm text-warning uppercase">Unpublished changes</span>
+        <span th:unless="${dirty}" class="font-mono text-label-sm text-success uppercase">Up to date with published</span>
+      </div>
+      <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Published (live snapshot)</span>
+        <span class="font-mono text-mono-sm text-on-surface" th:text="${publishedMeta.publishedAt}">-</span>
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase" th:text="${sectionCount} + ' sections'">5 sections</span>
+      </div>
+      <div class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-2">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Revisions</span>
+        <span class="font-headline text-headline-lg text-on-surface tabular-nums" th:text="${revisionCount}">0</span>
+        <a th:href="@{/admin/revisions}" class="font-label text-label-md text-primary uppercase hover:underline">View revision history</a>
+      </div>
+    </section>
+
+    <section class="flex flex-wrap items-center gap-3">
+      <form th:action="@{/admin/publishing/publish}" method="post" data-confirm="Publish the current draft? This becomes the live website on the next export.">
+        <button type="submit" class="site-btn inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">publish</span><span>Publish Website</span>
+        </button>
+      </form>
+      <form th:action="@{/admin/publishing/revert}" method="post" data-confirm="Discard ALL draft changes and restore the published version? This cannot be undone.">
+        <button type="submit" class="inline-flex items-center gap-2 bg-surface-container-low border border-outline text-on-surface px-5 py-3 rounded-sm font-label text-label-lg uppercase tracking-wider hover:border-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span><span>Revert Draft to Published</span>
+        </button>
+      </form>
+      <a th:href="@{/admin/preview}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-surface-container-low border border-outline text-on-surface px-5 py-3 rounded-sm font-label text-label-lg uppercase tracking-wider hover:border-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span><span>Preview Draft</span>
+      </a>
+      <a th:href="@{/}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-surface-container-low border border-outline text-on-surface px-5 py-3 rounded-sm font-label text-label-lg uppercase tracking-wider hover:border-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span><span>View Published Site</span>
+      </a>
+    </section>
+
+    <section th:if="${!#lists.isEmpty(warnings)}" class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-2">
+      <h2 class="font-title text-title-lg uppercase text-on-surface">Accessibility Warnings</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">Helpful hints for a readable site — not a compliance audit.</p>
+      <ul class="list-disc pl-5 font-body text-body-sm text-warning flex flex-col gap-1">
+        <li th:each="w : ${warnings}" th:text="${w}">Warning</li>
+      </ul>
+    </section>
+
+    <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-2">
+      <h2 class="font-title text-title-lg uppercase text-on-surface">How Publishing Works</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">Editing in the Website Builder changes the <strong>draft</strong> only. The public site shows the <strong>published</strong> snapshot. Pressing <strong>Publish Website</strong> promotes the draft to published and saves a revision. After publishing, run <code class="font-mono">.\export-static.ps1</code> and commit/push to update GitHub Pages.</p>
+    </section>
+  </main>
+</div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

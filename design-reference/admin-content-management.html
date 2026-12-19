@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Content Management — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF4D0A',
+        'on-primary': '#151515',
+        'primary-container': '#3A0A00',
+        'on-primary-container': '#FFDBD1',
+        'secondary': '#2B2A2A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#151515',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#1C1B1B',
+        'surface-container': '#212020',
+        'surface-container-high': '#2B2A2A',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#333333',
+        'outline-variant': '#474646',
+        'error': '#FF5449',
+        'on-error': '#151515',
+        'success': '#4ADE80',
+        'on-success': '#151515',
+        'warning': '#FBBF24',
+        'on-warning': '#151515',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['160px', { lineHeight: '144px', letterSpacing: '-2px', fontWeight: '400' }],
+        'display-hero-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Admin Sidebar -->
+    <aside class="w-full md:w-64 bg-surface-container-low border-b md:border-b-0 md:border-r border-outline p-6 flex flex-col justify-between gap-8 shrink-0">
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-1 border-b border-outline pb-4">
+          <span class="font-mono text-label-sm text-primary uppercase tracking-widest">ADMIN PANEL</span>
+          <span class="font-headline text-headline-md uppercase text-on-surface">GRC Portfolio</span>
+        </div>
+
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-1.5">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg uppercase">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../admin-content/AdminContentManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-surface-container border border-primary text-primary font-label text-label-lg uppercase">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_document</span>
+            <span>Content Manager</span>
+          </a>
+          <a href="../admin-case-study-editor/AdminCaseStudyEditor.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg uppercase">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_managed</span>
+            <span>Case Study Editor</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-4 border-t border-outline">
+        <a href="../portfolio-home/PortfolioHome.html" class="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant hover:text-primary uppercase">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          <span>View Public Site</span>
+        </a>
+        <a href="../admin-login/AdminLogin.html" class="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant hover:text-error uppercase">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Management Form -->
+    <main class="flex-1 p-6 md:p-10 max-w-5xl flex flex-col gap-8">
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline pb-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">GENERAL WEBSITE EDITOR</span>
+          <h1 class="font-headline text-headline-lg uppercase text-on-surface">Content Management</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" class="bg-surface-container-low border border-outline text-on-surface px-4 py-2.5 rounded-sm font-label text-label-lg uppercase hover:border-primary">Discard</button>
+          <button type="button" class="bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase hover:bg-on-primary-container">Save Changes</button>
+        </div>
+      </header>
+
+      <form class="flex flex-col gap-8" onsubmit="return false;">
+        <!-- 1. Hero & Identity -->
+        <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5">
+          <h2 class="font-title text-title-lg uppercase text-on-surface border-b border-outline pb-3">1. Hero Identity &amp; Portrait</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Full Name</span>
+              <input type="text" value="[FULL NAME]" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Professional Title</span>
+              <input type="text" value="GRC ANALYST" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase">Hero Summary (2 Sentences)</span>
+            <textarea rows="3" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">An aspiring GRC professional focused on risk assessment, security controls, and compliance documentation. Building practical, AI-assisted GRC projects through structured analysis and documented decision-making.</textarea>
+          </label>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface border border-outline rounded-sm p-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface uppercase">Portrait Image</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Replaceable 3:4 editorial headshot</span>
+            </div>
+            <button type="button" class="bg-surface-container border border-outline px-4 py-2 rounded-sm font-label text-label-md uppercase text-primary hover:border-primary">Replace Portrait</button>
+          </div>
+        </section>
+
+        <!-- 2. Google Drive & Contact Links -->
+        <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5">
+          <h2 class="font-title text-title-lg uppercase text-on-surface border-b border-outline pb-3">2. External Links &amp; Contact</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Google Drive Resume PDF URL</span>
+              <input type="url" value="[GOOGLE DRIVE RESUME URL]" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Google Drive Projects Folder URL</span>
+              <input type="url" value="[GOOGLE DRIVE PROJECTS URL]" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Email Address</span>
+              <input type="email" value="[EMAIL ADDRESS]" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">LinkedIn URL</span>
+              <input type="url" value="[LINKEDIN URL]" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-2 md:col-span-2">
+              <span class="font-label text-label-md text-on-surface uppercase">GitHub URL</span>
+              <input type="url" value="[GITHUB URL]" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Skills, Background, Labs & Credentials -->
+        <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-outline pb-3">
+            <h2 class="font-title text-title-lg uppercase text-on-surface">3. Skills, Background, Labs &amp; Credentials</h2>
+            <button type="button" class="font-mono text-mono-sm text-primary uppercase hover:underline">+ Add Entry</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Educational Background</span>
+              <textarea rows="3" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">[Degree / Program Placeholder — Institution Name]</textarea>
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Certifications &amp; Training</span>
+              <textarea rows="3" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">[Completed or In-Progress Certifications]</textarea>
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Skills &amp; Frameworks (with Status)</span>
+              <textarea rows="3" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">ISO/IEC 27001 (Familiar), NIST CSF (Familiar), Risk Register Development (Applied)</textarea>
+            </label>
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface uppercase">Documentation Labs</span>
+              <textarea rows="3" class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Simulated Risk Assessments, Control Mapping Exercises, Policy &amp; Vendor Review Labs</textarea>
+            </label>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="panel">
+  <div class="panel-title">Hero Text</div>
+  <div class="field"><label class="lbl">Document ID line</label><input class="inp" type="text" th:field="*{hero.docId}" maxlength="60"></div>
+  <div class="field"><label class="lbl">Eyebrow</label><input class="inp" type="text" th:field="*{hero.eyebrow}" maxlength="80"></div>
+  <div class="row2">
+    <div class="field"><label class="lbl">Display line 1</label><input class="inp" type="text" th:field="*{hero.displayLine1}" maxlength="60"></div>
+    <div class="field"><label class="lbl">Display line 2</label><input class="inp" type="text" th:field="*{hero.displayLine2}" maxlength="60"></div>
+  </div>
+  <div class="field"><label class="lbl">Screen-reader heading (H1)</label><input class="inp" type="text" th:field="*{hero.srHeading}" maxlength="120"></div>
+  <div class="field"><label class="lbl">Introduction paragraph</label><textarea class="inp" rows="3" th:field="*{hero.intro}" maxlength="1000"></textarea></div>
+  <div class="field"><label class="lbl">Presented by</label><input class="inp" type="text" th:field="*{hero.presentedBy}" maxlength="120"></div>
+
+  <div class="panel-title">Buttons</div>
+  <div class="row2">
+    <div class="field"><label class="lbl">Primary button label</label><input class="inp" type="text" th:field="*{hero.primaryButton.label}" maxlength="60"></div>
+    <div class="field"><label class="lbl">Primary link (#anchor / https://)</label><input class="inp" type="text" th:field="*{hero.primaryButton.href}" maxlength="500"></div>
+  </div>
+  <div class="row2">
+    <div class="field"><label class="lbl">Secondary label (optional)</label><input class="inp" type="text" th:field="*{hero.secondaryButton.label}" maxlength="60"></div>
+    <div class="field"><label class="lbl">Secondary link</label><input class="inp" type="text" th:field="*{hero.secondaryButton.href}" maxlength="500"></div>
+  </div>
+
+  <div class="panel-title">Images</div>
+  <div class="field"><label class="lbl">Profile image (Media Library)</label>
+    <select class="inp" th:field="*{hero.profileAssetId}">
+      <option value="">None (show portrait placeholder)</option>
+      <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+    </select>
+  </div>
+  <div class="field"><label class="lbl">Profile image alt text</label><input class="inp" type="text" th:field="*{hero.imageAlt}" maxlength="200"></div>
+  <div class="row3">
+    <div class="field"><label class="lbl">Image fit</label>
+      <select class="inp" th:field="*{hero.imageFit}"><option value="cover">Cover</option><option value="contain">Contain</option></select>
+    </div>
+    <div class="field"><label class="lbl">Focal (horizontal)</label>
+      <select class="inp" th:field="*{hero.focalX}"><option value="20">Left</option><option value="50">Center</option><option value="80">Right</option></select>
+    </div>
+    <div class="field"><label class="lbl">Focal (vertical)</label>
+      <select class="inp" th:field="*{hero.focalY}"><option value="20">Top</option><option value="50">Middle</option><option value="80">Bottom</option></select>
+    </div>
+  </div>
+  <div class="field"><label class="lbl">Background image (optional)</label>
+    <select class="inp" th:field="*{hero.backgroundImageAssetId}">
+      <option value="">None</option>
+      <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+    </select>
+  </div>
+
+  <div class="panel-title">Visible Elements</div>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showDocId}"> Document ID line</label>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showEyebrow}"> Eyebrow</label>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showDecorCards}"> Decorative cards (Risk Register / Framework)</label>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showPortraitCard}"> Portrait card</label>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showIntro}"> Introduction paragraph</label>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showPrimaryButton}"> Primary button</label>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showSecondaryButton}"> Secondary button</label>
+  <label class="chk"><input type="checkbox" th:field="*{hero.showPresentedBy}"> "Presented by" line</label>
+</div>
+</body>
+</html>

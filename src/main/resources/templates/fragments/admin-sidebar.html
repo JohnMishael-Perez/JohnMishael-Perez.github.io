@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<a th:fragment="link(activePage, key, href, icon, label)" th:href="${href}"
+   class="flex items-center gap-3 px-3 py-2 rounded-sm font-label text-label-md uppercase"
+   th:classappend="${activePage == key} ? ' bg-surface-container border border-primary text-primary' : ' text-on-surface-variant hover:text-on-surface hover:bg-surface-container'">
+  <span class="material-symbols-outlined text-title-md" aria-hidden="true" th:text="${icon}">dot</span><span th:text="${label}">Label</span>
+</a>
+<span th:fragment="plainLink(href, icon, label, blank)" th:href="${href}"
+      th:target="${blank} ? '_blank' : null" th:rel="${blank} ? 'noopener' : null"
+      class="flex items-center gap-3 px-3 py-2 rounded-sm font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+  <span class="material-symbols-outlined text-title-md" aria-hidden="true" th:text="${icon}">dot</span><span th:text="${label}">Label</span>
+</span>
+
+<aside th:fragment="admin-sidebar(activePage)"
+       class="w-full md:w-64 bg-surface-container-low border-b md:border-b-0 md:border-r border-outline p-6 flex flex-col justify-between gap-8 shrink-0">
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-1 border-b border-outline pb-4">
+      <span class="font-mono text-label-sm text-primary uppercase tracking-widest">ADMIN PANEL</span>
+      <span class="font-headline text-headline-md uppercase text-on-surface">GRC Portfolio</span>
+    </div>
+
+    <nav aria-label="Admin Navigation" class="flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase tracking-widest px-3">Site Management</span>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'dashboard', '/admin/dashboard', 'dashboard', 'Overview')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'builder', '/admin/builder', 'web', 'Website Builder')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'media', '/admin/media', 'image', 'Media Library')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'navigation', '/admin/navigation', 'menu', 'Navigation')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'design', '/admin/design', 'palette', 'Global Design')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'seo', '/admin/seo', 'travel_explore', 'SEO & Settings')}"></a>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase tracking-widest px-3">Project Management</span>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'content', '/admin/content', 'folder_managed', 'Project Cards')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: plainLink('/admin/content?status=PUBLISHED', 'task_alt', 'Published', false)}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: plainLink('/admin/content?status=DRAFT', 'edit_note', 'Drafts', false)}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'editor', '/admin/project-editor', 'edit_document', 'New Project Card')}"></a>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase tracking-widest px-3">Publishing</span>
+        <a th:replace="~{fragments/admin-sidebar :: plainLink('/admin/preview', 'visibility', 'Live Preview', true)}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'publishing', '/admin/publishing', 'publish', 'Publishing Status')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'revisions', '/admin/revisions', 'history', 'Revision History')}"></a>
+        <a th:replace="~{fragments/admin-sidebar :: link(${activePage}, 'backup', '/admin/backup', 'backup', 'Backup & Restore')}"></a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="flex flex-col gap-2 pt-4 border-t border-outline">
+    <a href="/" class="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant hover:text-primary uppercase">
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+      <span>View Public Site</span>
+    </a>
+    <form th:action="@{/admin/logout}" method="post" class="inline">
+      <button type="submit" class="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant hover:text-error uppercase w-full text-left">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </button>
+    </form>
+  </div>
+</aside>
+</body>
+</html>

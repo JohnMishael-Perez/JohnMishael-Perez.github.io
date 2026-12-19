@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="panel">
+  <div class="panel-title">Projects Section</div>
+  <div class="field"><label class="lbl">Eyebrow</label><input class="inp" type="text" th:field="*{projects.eyebrow}" maxlength="80"></div>
+  <div class="field"><label class="lbl">Heading</label><input class="inp" type="text" th:field="*{projects.heading}" maxlength="150"></div>
+  <div class="field"><label class="lbl">Description</label><textarea class="inp" rows="2" th:field="*{projects.description}" maxlength="1000"></textarea></div>
+  <div class="field"><label class="lbl">Empty-state text</label><input class="inp" type="text" th:field="*{projects.emptyText}" maxlength="200"></div>
+  <div class="row2">
+    <div class="field"><label class="lbl">Columns</label>
+      <select class="inp" th:field="*{projects.columns}"><option value="1">1 column</option><option value="2">2 columns</option><option value="3">3 columns</option></select>
+    </div>
+    <div class="field"><label class="lbl">Card image aspect</label>
+      <select class="inp" th:field="*{projects.imageAspect}"><option value="wide">Wide</option><option value="tall">Tall</option></select>
+    </div>
+  </div>
+  <div class="panel-title">Note Card</div>
+  <div class="field"><label class="lbl">Note heading</label><input class="inp" type="text" th:field="*{projects.noteHeading}" maxlength="80"></div>
+  <div class="field"><label class="lbl">Note text</label><textarea class="inp" rows="3" th:field="*{projects.noteText}" maxlength="2000"></textarea></div>
+  <div class="panel-title">Card Elements</div>
+  <label class="chk"><input type="checkbox" th:field="*{projects.showCategory}"> Show category</label>
+  <label class="chk"><input type="checkbox" th:field="*{projects.showTools}"> Show tools</label>
+  <label class="chk"><input type="checkbox" th:field="*{projects.showUpdated}"> Show "UPDATED" date</label>
+  <label class="chk"><input type="checkbox" th:field="*{projects.showNote}"> Show note card</label>
+  <p class="font-mono text-label-sm text-on-surface-variant">Project cards are managed in Project Cards (the project CMS) — not here.</p>
+</div>
+</body>
+</html>

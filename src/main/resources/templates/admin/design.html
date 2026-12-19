@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Global Design — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+  <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('design')}"></aside>
+
+  <main class="flex-1 p-6 md:p-10 max-w-4xl flex flex-col gap-8">
+    <header class="flex flex-col gap-1 border-b border-outline pb-6">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">SITE MANAGEMENT</span>
+      <h1 class="font-headline text-headline-lg uppercase text-on-surface">Global Design Settings</h1>
+    </header>
+
+    <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5"><p class="font-body text-body-sm" th:text="${success}">Saved.</p></div>
+    <div th:if="${errors}" role="alert" class="bg-surface border border-error rounded-sm p-3.5">
+      <ul class="list-disc pl-5 font-body text-body-sm text-error"><li th:each="e : ${errors}" th:text="${e}">Error</li></ul>
+    </div>
+
+    <section class="bg-surface-container-low border border-outline rounded-sm p-4 flex flex-col gap-2">
+      <span class="font-label text-label-md text-on-surface uppercase">Presets — apply an approved token bundle (content is unchanged)</span>
+      <div class="flex flex-wrap gap-2">
+        <form th:each="p : ${presets}" th:action="@{/admin/design/preset}" method="post" data-confirm="Apply this preset? It replaces the current design tokens.">
+          <input type="hidden" name="preset" th:value="${p}">
+          <button type="submit" class="mini-btn" th:text="${#strings.capitalize(p)}">Editorial</button>
+        </form>
+        <form th:action="@{/admin/design/reset}" method="post" data-confirm="Reset all design tokens to the default values?">
+          <button type="submit" class="mini-btn text-error">Restore Defaults</button>
+        </form>
+      </div>
+      <span class="font-mono text-label-sm text-on-surface-variant">Current preset: <span th:text="${design.preset}">editorial</span> · Preview: <a th:href="@{/admin/preview}" target="_blank" rel="noopener" class="text-primary hover:underline">open live preview (draft)</a></span>
+    </section>
+
+    <form th:action="@{/admin/design}" th:object="${design}" method="post" class="flex flex-col gap-6">
+      <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-3">
+        <h2 class="font-title text-title-lg uppercase text-on-surface">Colors — picker and hex are linked</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2">
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Primary brand</span><input type="color" th:field="*{colors.primary}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.primary}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Secondary</span><input type="color" th:field="*{colors.secondary}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.secondary}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Accent</span><input type="color" th:field="*{colors.accent}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.accent}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Main background</span><input type="color" th:field="*{colors.background}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.background}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Alternate background</span><input type="color" th:field="*{colors.alternateBackground}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.alternateBackground}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Main text</span><input type="color" th:field="*{colors.text}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.text}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Muted text</span><input type="color" th:field="*{colors.mutedText}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.mutedText}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Border</span><input type="color" th:field="*{colors.border}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.border}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Button background</span><input type="color" th:field="*{colors.buttonBackground}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.buttonBackground}" data-color-hex maxlength="7"></div>
+          <div class="flex items-center gap-2"><span class="lbl flex-1 mb-0">Button text</span><input type="color" th:field="*{colors.buttonText}" data-color-pair><input type="text" class="inp w-28 font-mono" th:field="*{colors.buttonText}" data-color-hex maxlength="7"></div>
+        </div>
+      </section>
+
+      <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-3">
+        <h2 class="font-title text-title-lg uppercase text-on-surface">Typography</h2>
+        <div class="row3">
+          <div class="field"><label class="lbl">Heading font</label><select class="inp" th:field="*{typography.headingFont}"><option th:each="f : ${fonts}" th:value="${f}" th:text="${f}">Anton</option></select></div>
+          <div class="field"><label class="lbl">Body font</label><select class="inp" th:field="*{typography.bodyFont}"><option th:each="f : ${fonts}" th:value="${f}" th:text="${f}">Inter</option></select></div>
+          <div class="field"><label class="lbl">Monospace font</label><select class="inp" th:field="*{typography.monoFont}"><option th:each="f : ${fonts}" th:value="${f}" th:text="${f}">Source Code Pro</option></select></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label class="lbl">Heading scale (0.8–1.4)</label><input class="inp" type="number" step="0.05" min="0.8" max="1.4" th:field="*{typography.headingScale}"></div>
+          <div class="field"><label class="lbl">Body size px (12–20)</label><input class="inp" type="number" min="12" max="20" th:field="*{typography.bodySizePx}"></div>
+          <div class="field"><label class="lbl">Line height (1.2–2.0)</label><input class="inp" type="number" step="0.05" min="1.2" max="2" th:field="*{typography.lineHeight}"></div>
+        </div>
+        <div class="field w-48"><label class="lbl">Heading weight</label>
+          <select class="inp" th:field="*{typography.headingWeight}"><option value="400">400</option><option value="600">600</option><option value="700">700</option></select>
+        </div>
+      </section>
+
+      <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-3">
+        <h2 class="font-title text-title-lg uppercase text-on-surface">Layout &amp; Spacing</h2>
+        <div class="row3">
+          <div class="field"><label class="lbl">Max width px (960–1600)</label><input class="inp" type="number" min="960" max="1600" th:field="*{layout.maxWidthPx}"></div>
+          <div class="field"><label class="lbl">Section spacing px (0–200)</label><input class="inp" type="number" min="0" max="200" th:field="*{layout.sectionSpacingPx}"></div>
+          <div class="field"><label class="lbl">Inner padding px (0–120)</label><input class="inp" type="number" min="0" max="120" th:field="*{layout.innerPaddingPx}"></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label class="lbl">Card gap px (0–64)</label><input class="inp" type="number" min="0" max="64" th:field="*{layout.cardGapPx}"></div>
+          <div class="field"><label class="lbl">Card radius px (0–48)</label><input class="inp" type="number" min="0" max="48" th:field="*{layout.cardRadiusPx}"></div>
+          <div class="field"><label class="lbl">Button radius px (0–48)</label><input class="inp" type="number" min="0" max="48" th:field="*{layout.buttonRadiusPx}"></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label class="lbl">Image radius px (0–48)</label><input class="inp" type="number" min="0" max="48" th:field="*{layout.imageRadiusPx}"></div>
+          <div class="field"><label class="lbl">Border width px (0–4)</label><input class="inp" type="number" min="0" max="4" th:field="*{layout.borderWidthPx}"></div>
+          <div class="field"><label class="lbl">Container alignment</label><select class="inp" th:field="*{layout.align}"><option value="center">Center</option><option value="left">Left</option></select></div>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-between gap-3">
+        <span class="font-mono text-label-sm text-on-surface-variant">Saves to the draft. Publish from Publishing Status to apply on the public site.</span>
+        <button type="submit" class="site-btn inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span><span>Save Design</span>
+        </button>
+      </div>
+    </form>
+
+    <section th:if="${!#lists.isEmpty(warnings)}" class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-2">
+      <h2 class="font-title text-title-lg uppercase text-on-surface">Accessibility Warnings</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">Advisory hints for a readable site — not a compliance audit.</p>
+      <ul class="list-disc pl-5 font-body text-body-sm text-warning flex flex-col gap-1"><li th:each="w : ${warnings}" th:text="${w}">Warning</li></ul>
+    </section>
+  </main>
+</div>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/builder.js}"></script>
+</body>
+</html>

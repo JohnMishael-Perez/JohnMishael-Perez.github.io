@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en" class="scroll-smooth">
+<head th:replace="~{fragments/head :: head(${pageTitle})}"></head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <header th:replace="~{site/header :: header}"></header>
+
+  <main>
+    <th:block th:each="sec : ${site.sections}">
+      <th:block th:if="${sec.visible}">
+        <th:block th:switch="${sec.type.name()}">
+          <th:block th:case="'HERO'"><section th:replace="~{site/sections :: hero(${sec})}"></section></th:block>
+          <th:block th:case="'ABOUT'"><section th:replace="~{site/sections :: about(${sec})}"></section></th:block>
+          <th:block th:case="'PROJECTS'"><section th:replace="~{site/sections :: projects(${sec})}"></section></th:block>
+          <th:block th:case="'SKILLS'"><section th:replace="~{site/sections :: skills(${sec})}"></section></th:block>
+          <th:block th:case="'CATEGORY_LIST'"><section th:replace="~{site/sections :: skills(${sec})}"></section></th:block>
+          <th:block th:case="'BACKGROUND'"><section th:replace="~{site/sections :: background(${sec})}"></section></th:block>
+          <th:block th:case="'CONTACT'"><section th:replace="~{site/sections :: contact(${sec})}"></section></th:block>
+          <th:block th:case="'TEXT'"><section th:replace="~{site/sections :: blocks(${sec})}"></section></th:block>
+          <th:block th:case="'CUSTOM_BLOCKS'"><section th:replace="~{site/sections :: blocks(${sec})}"></section></th:block>
+          <th:block th:case="'IMAGE_TEXT'"><section th:replace="~{site/sections :: imageText(${sec})}"></section></th:block>
+          <th:block th:case="'GALLERY'"><section th:replace="~{site/sections :: gallery(${sec})}"></section></th:block>
+          <th:block th:case="'STATS'"><section th:replace="~{site/sections :: stats(${sec})}"></section></th:block>
+          <th:block th:case="'QUOTE'"><section th:replace="~{site/sections :: quote(${sec})}"></section></th:block>
+          <th:block th:case="'CTA'"><section th:replace="~{site/sections :: cta(${sec})}"></section></th:block>
+        </th:block>
+      </th:block>
+    </th:block>
+  </main>
+
+  <footer th:replace="~{site/footer :: footer}"></footer>
+
+  <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

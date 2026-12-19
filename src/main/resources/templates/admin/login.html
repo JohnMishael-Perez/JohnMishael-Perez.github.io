@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Admin Login — GRC Portfolio')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col justify-between px-6 py-8">
+
+    <header class="max-w-7xl w-full mx-auto flex items-center justify-between">
+      <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">GRC PORTFOLIO // ADMIN</span>
+      <a th:href="@{/}" class="font-mono text-mono-sm text-primary hover:underline uppercase">Return to Public Site</a>
+    </header>
+
+    <main class="w-full max-w-md mx-auto my-12">
+      <div class="bg-surface-container-low border border-outline rounded-sm p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline pb-5">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">OWNER ACCESS</span>
+          <h1 class="font-headline text-headline-lg uppercase text-on-surface">Admin Sign In</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Manage portfolio copy, Google Drive links, and simulated GRC case studies.
+          </p>
+        </div>
+
+        <!-- Logout confirmation banner -->
+        <div th:if="${param.logout}" role="status"
+             class="bg-surface border border-success rounded-sm p-3.5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">check_circle</span>
+          <p class="font-body text-body-sm text-on-surface">You have been signed out.</p>
+        </div>
+
+        <!-- Generic non-enumerating auth error banner -->
+        <div th:if="${param.error}" role="alert"
+             class="bg-surface border border-error rounded-sm p-3.5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-error text-title-md shrink-0" aria-hidden="true">error</span>
+          <p class="font-body text-body-sm text-on-surface">
+            Invalid credentials. Please try again.
+          </p>
+        </div>
+
+        <!--
+          Real login form. Spring Security handles POST /admin/login.
+          Thymeleaf + Spring Security's CsrfRequestDataValueProcessor
+          auto-injects the hidden _csrf input when th:action is used.
+        -->
+        <form th:action="@{/admin/login}" method="post" class="flex flex-col gap-5">
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase tracking-wider">Username</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-md pointer-events-none" aria-hidden="true">person</span>
+              <input type="text"
+                     name="username"
+                     autocomplete="username"
+                     required
+                     autofocus
+                     placeholder="owner"
+                     class="w-full bg-surface border border-outline rounded-sm pl-10 pr-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase tracking-wider">Password</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 text-title-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="admin-password"
+                     type="password"
+                     name="password"
+                     autocomplete="current-password"
+                     required
+                     placeholder="Enter your password"
+                     class="w-full bg-surface border border-outline rounded-sm pl-10 pr-12 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button type="button" id="password-visibility-toggle" aria-label="Show password"
+                      class="absolute right-2 inline-flex items-center justify-center w-8 h-8 text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button type="submit"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3.5 rounded-sm uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+            <span class="font-label text-label-lg">Sign In to Admin Panel</span>
+          </button>
+        </form>
+
+        <p class="font-mono text-label-sm text-on-surface-variant border-t border-outline pt-4">
+          Protected by Spring Security: form login, CSRF, BCrypt password hashing, rate-limited attempts, and session fixation protection.
+        </p>
+      </div>
+    </main>
+
+    <footer class="max-w-7xl w-full mx-auto text-center">
+      <span class="font-mono text-label-sm text-on-surface-variant uppercase">Private Owner Control Panel · Not Listed in Public Navigation</span>
+    </footer>
+  </div>
+
+  <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Media Library — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+  <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('media')}"></aside>
+
+  <main class="flex-1 p-6 md:p-10 max-w-6xl flex flex-col gap-8">
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline pb-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">SITE MANAGEMENT</span>
+        <h1 class="font-headline text-headline-lg uppercase text-on-surface">Media Library</h1>
+      </div>
+    </header>
+
+    <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5"><p class="font-body text-body-sm" th:text="${success}">Saved.</p></div>
+    <div th:if="${error}" role="alert" class="bg-surface border border-error rounded-sm p-3.5"><p class="font-body text-body-sm text-error" th:text="${error}">Error.</p></div>
+
+    <form th:action="@{/admin/media/upload}" method="post" enctype="multipart/form-data"
+          class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col md:flex-row gap-4 md:items-end">
+      <label class="flex flex-col gap-2 flex-1">
+        <span class="font-label text-label-md text-on-surface uppercase">Upload image (JPG, PNG, WebP — max 8 MB)</span>
+        <input type="file" name="file" accept=".jpg,.jpeg,.png,.webp" required
+               class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface">
+      </label>
+      <label class="flex flex-col gap-2 md:w-64">
+        <span class="font-label text-label-md text-on-surface uppercase">Alt text (optional)</span>
+        <input type="text" name="alt" maxlength="200" placeholder="Describe the image"
+               class="bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface">
+      </label>
+      <button type="submit" class="site-btn inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span><span>Upload</span>
+      </button>
+    </form>
+
+    <form method="get" th:action="@{/admin/media}" class="flex flex-col sm:flex-row gap-3">
+      <input type="text" name="q" th:value="${query}" placeholder="Search by name or alt text..."
+             class="flex-1 bg-surface border border-outline rounded-sm px-4 py-2.5 text-body-md text-on-surface">
+      <button type="submit" class="bg-surface-container-low border border-outline text-on-surface px-5 py-2.5 rounded-sm font-label text-label-lg uppercase hover:border-primary">Search</button>
+    </form>
+
+    <div th:if="${#lists.isEmpty(items)}" class="bg-surface-container-low border border-dashed border-outline-variant rounded-sm p-8 text-center">
+      <p class="font-body text-body-md text-on-surface-variant">No images yet. Upload your first image above.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(items)}" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div th:each="item : ${items}" class="bg-surface-container-low border border-outline rounded-sm p-4 flex flex-col gap-3">
+        <img th:src="'/media/' + ${item.fileName}" th:alt="${item.alt}" class="w-full h-40 object-cover bg-surface border border-outline rounded-sm">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-on-surface break-all" th:text="${item.fileName}">file</span>
+          <span class="font-body text-body-sm text-on-surface-variant" th:text="${item.originalName}">original</span>
+          <span class="font-mono text-label-sm text-on-surface-variant">
+            <span th:text="${item.extension}">jpg</span> ·
+            <span th:text="${item.width} + '×' + ${item.height}">800×420</span> ·
+            <span th:text="${T(java.lang.Math).round(item.sizeBytes / 1024.0)} + ' KB'">100 KB</span> ·
+            <span th:text="${item.uploadedAt}">date</span>
+          </span>
+          <span th:if="${referencedIds.contains(item.id)}" class="font-mono text-label-sm text-primary uppercase">In use</span>
+          <span th:unless="${referencedIds.contains(item.id)}" class="font-mono text-label-sm text-success uppercase">Unused</span>
+        </div>
+        <form th:action="@{/admin/media/{id}/alt(id=${item.id})}" method="post" class="flex gap-2">
+          <input type="text" name="alt" th:value="${item.alt}" maxlength="200" placeholder="Alt text"
+                 class="flex-1 bg-surface border border-outline rounded-sm px-3 py-2 text-body-sm text-on-surface">
+          <button type="submit" class="bg-surface-container border border-outline text-on-surface px-3 py-2 rounded-sm font-label text-label-md uppercase hover:border-primary">Save</button>
+        </form>
+        <form th:action="@{/admin/media/{id}/delete(id=${item.id})}" method="post"
+              data-confirm="Delete this image? This cannot be undone.">
+          <button type="submit" class="inline-flex items-center gap-2 bg-surface-container-low border border-error text-error px-4 py-2 rounded-sm font-label text-label-md uppercase hover:bg-error hover:text-on-error">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span><span>Delete</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

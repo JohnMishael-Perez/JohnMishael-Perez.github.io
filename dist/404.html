@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found</title>
+
+  <!-- Static-site Content-Security-Policy. GitHub Pages cannot send custom
+       HTTP headers, so the exported site relies on this meta policy (same
+       directives as the local Spring Security header, minus frame-ancestors
+       which meta elements cannot enforce). Keep in sync with SecurityConfig. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+
+  
+  
+  
+  
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col items-center justify-center px-6 py-16">
+    <div class="max-w-2xl w-full flex flex-col items-center gap-6 text-center">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">ERROR // 404</span>
+      <p class="font-display text-display-lg-mobile md:text-display-lg text-primary uppercase leading-none">Not Found</p>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose">No static resource projects/__not_found_probe__.</p>
+      <a href="/"
+         class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm uppercase tracking-wider font-label text-label-lg hover:bg-on-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Portfolio</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

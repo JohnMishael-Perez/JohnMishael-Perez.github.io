@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<!-- ================= HERO ================= -->
+<section th:fragment="hero(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'relative overflow-hidden border-b border-outline'">
+
+  <div th:if="${sec.hero.backgroundImageAssetId != null and mediaUrls[sec.hero.backgroundImageAssetId] != null}" class="absolute inset-0 pointer-events-none">
+    <img th:src="${mediaUrls[sec.hero.backgroundImageAssetId]}" alt="" class="w-full h-full object-cover opacity-20">
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container pt-10 pb-10 md:pt-12 md:pb-16">
+    <div class="flex items-center justify-between text-on-surface-variant mb-6">
+      <span th:if="${sec.hero.showDocId}" class="font-mono text-mono-sm uppercase tracking-widest" th:text="${sec.hero.docId}">DOC-ID // GRC-ID-2026</span>
+      <div th:if="${sec.hero.showEyebrow}" class="hidden sm:flex items-center gap-3">
+        <span class="w-12 h-px bg-outline-variant"></span>
+        <span class="font-mono text-mono-sm uppercase tracking-widest text-primary" th:text="${sec.hero.eyebrow}">AI-ASSISTED GRC ANALYST</span>
+      </div>
+    </div>
+
+    <div class="relative flex flex-col items-center justify-center py-2 md:py-10">
+      <div aria-hidden="true" class="w-full text-center select-none pointer-events-none z-0">
+        <p class="font-display text-display-hero-mobile md:text-display-lg lg:text-display-hero uppercase text-primary tracking-tight leading-none" th:text="${sec.hero.displayLine1}">GRC ANALYST</p>
+        <p th:if="${!#strings.isEmpty(sec.hero.displayLine2)}" class="font-display text-display-hero-mobile md:text-display-lg lg:text-display-hero uppercase text-primary tracking-tight leading-none mt-1 md:mt-2" th:text="${sec.hero.displayLine2}">PORTFOLIO</p>
+      </div>
+
+      <div th:if="${sec.hero.showDecorCards or sec.hero.showPortraitCard}" class="relative z-10 w-full max-w-5xl grid grid-cols-12 items-center gap-3 md:gap-4 md:-mt-14 lg:-mt-64">
+
+        <div th:if="${sec.hero.showPortraitCard}" class="col-span-12 md:col-span-4 order-1 md:order-2 z-30 flex justify-center">
+          <div class="w-full max-w-xs aspect-[3/4] bg-surface-container border border-outline-variant rounded-sm p-4 flex flex-col justify-between relative site-card">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase">FRAME // 01</span>
+              <span class="font-mono text-label-sm text-primary uppercase">3:4 PORTRAIT</span>
+            </div>
+            <div th:if="${sec.hero.profileAssetId != null and mediaUrls[sec.hero.profileAssetId] != null}" class="my-auto w-full overflow-hidden">
+              <img th:src="${mediaUrls[sec.hero.profileAssetId]}" th:alt="${sec.hero.imageAlt}"
+                   th:class="'w-full aspect-[3/4] site-img ' + (${sec.hero.imageFit} == 'contain' ? 'object-contain' : 'object-cover') + ${sec.hero.focalX < 40 ? (sec.hero.focalY < 40 ? ' object-left-top' : (sec.hero.focalY > 60 ? ' object-left-bottom' : ' object-left')) : (sec.hero.focalX > 60 ? (sec.hero.focalY < 40 ? ' object-right-top' : (sec.hero.focalY > 60 ? ' object-right-bottom' : ' object-right')) : (sec.hero.focalY < 40 ? ' object-top' : (sec.hero.focalY > 60 ? ' object-bottom' : ' object-center')))}">
+            </div>
+            <div th:unless="${sec.hero.profileAssetId != null and mediaUrls[sec.hero.profileAssetId] != null}" class="flex flex-col items-center justify-center text-center gap-3 my-auto py-8 border border-dashed border-outline-variant rounded-sm bg-surface-container-low">
+              <span class="material-symbols-outlined text-display-lg text-on-surface-variant" aria-hidden="true">person</span>
+              <div class="flex flex-col gap-1 px-4">
+                <span class="font-label text-label-lg text-on-surface uppercase tracking-wider">Portrait Placeholder</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Replace with editorial headshot</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline">
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase">IDENTITY</span>
+              <span class="font-mono text-label-sm text-on-surface uppercase" th:text="${sec.hero.presentedBy}">JOHN MISHAEL C. PEREZ</span>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${sec.hero.showDecorCards}" class="col-span-12 md:col-span-4 order-2 md:order-1 lg:-mr-6 z-20">
+          <div class="bg-surface-container-low border border-outline rounded-sm p-4 site-card">
+            <div class="flex items-center justify-between border-b border-outline pb-2.5 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="font-mono text-mono-sm text-on-surface uppercase">RISK REGISTER</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">LOG-01</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="grid grid-cols-12 gap-2 text-on-surface-variant border-b border-outline pb-1.5">
+                <span class="col-span-3 font-mono text-label-sm uppercase">ID</span>
+                <span class="col-span-6 font-mono text-label-sm uppercase">RISK AREA</span>
+                <span class="col-span-3 font-mono text-label-sm uppercase text-right">RATING</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2 items-center py-1 border-b border-outline">
+                <span class="col-span-3 font-mono text-mono-sm text-primary">R-01</span>
+                <span class="col-span-6 font-body text-body-sm text-on-surface">Credential compromise</span>
+                <span class="col-span-3 font-mono text-label-sm text-warning text-right">Critical</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2 items-center py-1 border-b border-outline">
+                <span class="col-span-3 font-mono text-mono-sm text-primary">R-02</span>
+                <span class="col-span-6 font-body text-body-sm text-on-surface">Unpatched platform</span>
+                <span class="col-span-3 font-mono text-label-sm text-warning text-right">Critical</span>
+              </div>
+              <div class="grid grid-cols-12 gap-2 items-center py-1">
+                <span class="col-span-3 font-mono text-mono-sm text-primary">R-03</span>
+                <span class="col-span-6 font-body text-body-sm text-on-surface">Customer data exposure</span>
+                <span class="col-span-3 font-mono text-label-sm text-warning text-right">Critical</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div th:if="${sec.hero.showDecorCards}" class="col-span-12 md:col-span-4 order-3 lg:-ml-6 z-20">
+          <div class="bg-surface-container-low border border-outline rounded-sm p-4 site-card">
+            <div class="flex items-center justify-between border-b border-outline pb-2.5 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">fact_check</span>
+                <span class="font-mono text-mono-sm text-on-surface uppercase">FRAMEWORK REFERENCE</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">ISO</span>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <div class="bg-surface border border-outline rounded-sm p-2.5 flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-primary">ISO/IEC 27001:2022</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Annex A reference only</span>
+                </div>
+                <span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">REF</span>
+              </div>
+              <div class="bg-surface border border-outline rounded-sm p-2.5 flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-primary">Risk Methodology</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Qualitative 5x5 matrix</span>
+                </div>
+                <span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">5x5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-8 md:mt-10 pt-6 md:pt-8 border-t border-outline grid grid-cols-1 lg:grid-cols-12 gap-8 items-end w-full">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <h1 class="sr-only" th:text="${sec.hero.srHeading}">GRC Analyst Portfolio</h1>
+          <p th:if="${sec.hero.showIntro}" class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty" th:text="${sec.hero.intro}">Introduction</p>
+          <div class="flex flex-wrap items-center gap-3 md:gap-4"
+               th:classappend="${sec.textAlign == 'center'} ? ' justify-center' : (${sec.textAlign == 'right'} ? ' justify-end' : '')">
+            <a th:if="${sec.hero.showPrimaryButton and sec.hero.primaryButton != null and !#strings.isEmpty(sec.hero.primaryButton.label)}"
+               th:href="${sec.hero.primaryButton.href}"
+               class="site-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 md:px-6 py-2.5 md:py-3 rounded-sm uppercase tracking-wider transition-colors hover:bg-on-primary-container">
+              <span class="font-label text-label-lg" th:text="${sec.hero.primaryButton.label}">VIEW PROJECTS</span>
+            </a>
+            <a th:if="${sec.hero.showSecondaryButton and sec.hero.secondaryButton != null and !#strings.isEmpty(sec.hero.secondaryButton.label)}"
+               th:href="${sec.hero.secondaryButton.href}"
+               class="inline-flex items-center justify-center gap-2 bg-surface-container-low border border-outline text-on-surface px-5 md:px-6 py-2.5 md:py-3 rounded-sm uppercase tracking-wider hover:border-primary">
+              <span class="font-label text-label-lg" th:text="${sec.hero.secondaryButton.label}">Secondary</span>
+            </a>
+          </div>
+        </div>
+        <div th:if="${sec.hero.showPresentedBy}" class="lg:col-span-6 flex flex-col lg:items-end justify-end gap-2">
+          <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">PRESENTED BY:</span>
+          <p class="font-headline text-headline-md lg:text-headline-lg uppercase tracking-wide text-on-surface" th:text="${sec.hero.presentedBy}">JOHN MISHAEL C. PEREZ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= PROJECTS & LABS ================= -->
+<section th:fragment="projects(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8 md:gap-12">
+    <div class="flex flex-col gap-2">
+      <span th:if="${!#strings.isEmpty(sec.projects.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.projects.eyebrow}">01 // PROJECTS &amp; LABS</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface" th:text="${sec.projects.heading}">Projects &amp; Labs</h2>
+      <p th:if="${!#strings.isEmpty(sec.projects.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.projects.description}">Description</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(projects)}" class="bg-surface-container-low border border-dashed border-outline-variant rounded-sm p-8 text-center">
+      <p class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">No published projects yet.</p>
+      <p class="font-body text-body-sm text-on-surface-variant mt-2" th:text="${sec.projects.emptyText}">Check back soon.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(projects)}"
+         th:class="'grid grid-cols-1 site-grid items-stretch ' + (${sec.projects.columns} == 1 ? 'md:grid-cols-1 lg:grid-cols-1' : (${sec.projects.columns} == 2 ? 'md:grid-cols-2 lg:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'))">
+      <a th:each="project : ${projects}"
+         th:href="${project.driveUrl()}"
+         target="_blank" rel="noopener noreferrer"
+         class="group bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-6 h-full transition-colors hover:border-primary site-card">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <span role="status" class="inline-flex items-center bg-primary-container text-on-primary-container border border-primary px-2.5 py-1 rounded-sm uppercase">
+              <span class="font-mono text-label-sm">PERSONAL PROJECT</span>
+            </span>
+            <span th:if="${sec.projects.showCategory}" class="font-mono text-mono-sm text-on-surface-variant"
+                  th:text="${project.category() != null and !#strings.isEmpty(project.category()) ? project.category() : 'GRC'}">CATEGORY</span>
+          </div>
+
+          <div class="bg-surface border border-outline rounded-sm overflow-hidden">
+            <div th:if="${project.coverImage() != null and !#strings.isEmpty(project.coverImage())}">
+              <img th:src="${project.coverImage()}" alt="Project preview"
+                   th:class="'w-full site-img ' + (${sec.projects.imageAspect} == 'tall' ? 'h-64' : 'h-40') + ' object-cover'">
+            </div>
+            <div th:unless="${project.coverImage() != null and !#strings.isEmpty(project.coverImage())}" class="p-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">folder_open</span>
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase">Google Drive Folder</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-title-lg text-on-surface" th:text="${project.title()}">Title</h3>
+            <p class="font-body text-body-md text-on-surface-variant" th:text="${project.summary()}">Description</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 pt-4 border-t border-outline">
+          <div class="flex flex-wrap gap-2" th:if="${sec.projects.showTools and project.tools() != null and !#strings.isEmpty(project.tools())}">
+            <span th:each="tool : ${#strings.arraySplit(project.tools(), ',')}"
+                  class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm"
+                  th:text="${#strings.trim(tool)}">Tool</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary uppercase group-hover:underline">
+              <span>Open in Google Drive</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+            </span>
+            <span th:if="${sec.projects.showUpdated and project.updatedAt() != null}"
+                  class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap"
+                  th:text="${'UPDATED ' + #temporals.format(project.updatedAt(), 'yyyy-MM-dd')}">UPDATED 2026-01-01</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div th:if="${sec.projects.showNote and !#strings.isEmpty(sec.projects.noteText)}" class="bg-surface-container-low border border-outline rounded-sm p-6 md:p-8 site-card">
+      <h3 class="font-headline text-headline-md uppercase tracking-wide text-on-surface mb-3" th:text="${sec.projects.noteHeading}">Note</h3>
+      <p class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.projects.noteText}">Note text</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS / CATEGORIES ================= -->
+<section th:fragment="skills(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8 md:gap-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex flex-col gap-2">
+        <span th:if="${sec.type.name() == 'SKILLS' and !#strings.isEmpty(sec.skills.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.skills.eyebrow}">02 // CAPABILITIES MATRIX</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface" th:text="${sec.skills.title}">Skills &amp; Frameworks</h2>
+        <p th:if="${!#strings.isEmpty(sec.skills.intro)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.skills.intro}">Intro</p>
+      </div>
+      <div th:if="${sec.type.name() == 'SKILLS' and sec.skills.showLegend}" class="flex flex-wrap items-center gap-4 text-body-sm text-on-surface-variant">
+        <span class="inline-flex items-center gap-1.5 font-mono text-label-sm"><span class="w-2 h-2 rounded-full bg-success"></span> Applied</span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-label-sm"><span class="w-2 h-2 rounded-full bg-primary"></span> Familiar</span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-label-sm"><span class="w-2 h-2 rounded-full bg-warning"></span> Learning</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 site-grid items-stretch">
+      <article th:each="grp : ${sec.skills.groups}" th:if="${grp != null and !#strings.isEmpty(grp.name)}"
+               class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 h-full site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase" th:text="${grp.name}">Category</h3>
+          <span th:if="${!#strings.isEmpty(grp.code)}" class="font-mono text-mono-sm text-primary" th:text="${grp.code}">01</span>
+        </header>
+
+        <div th:if="${grp.display == 'rows'}" class="flex flex-col gap-3">
+          <div th:each="item : ${grp.items}" th:if="${item != null and !#strings.isEmpty(item.label)}"
+               class="flex items-center justify-between bg-surface border border-outline px-4 py-3 rounded-sm">
+            <span class="font-body text-body-md text-on-surface" th:text="${item.label}">Skill</span>
+            <span th:if="${!#strings.isEmpty(item.level)}"
+                  th:class="'font-mono text-label-sm border border-outline px-2 py-0.5 rounded-sm uppercase ' + (${item.level == 'APPLIED'} ? 'text-success' : (${item.level == 'FAMILIAR'} ? 'text-primary' : (${item.level == 'LEARNING'} ? 'text-warning' : 'text-on-surface-variant')))"
+                  th:text="${#strings.capitalize(#strings.toLowerCase(item.level))}">Level</span>
+          </div>
+        </div>
+
+        <div th:unless="${grp.display == 'rows'}" class="flex flex-wrap gap-2.5">
+          <span th:each="item : ${grp.items}" th:if="${item != null and !#strings.isEmpty(item.label)}"
+                class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span th:text="${item.label}">Skill</span>
+            <span th:if="${!#strings.isEmpty(item.level)}"
+                  th:class="'text-mono-sm font-mono ' + (${item.level == 'APPLIED'} ? 'text-success' : (${item.level == 'FAMILIAR'} ? 'text-primary' : (${item.level == 'LEARNING'} ? 'text-warning' : 'text-on-surface-variant')))"
+                  th:text="'· ' + ${#strings.capitalize(#strings.toLowerCase(item.level))}">· Level</span>
+          </span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BACKGROUND ================= -->
+<section th:fragment="background(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8 md:gap-12">
+    <div class="flex flex-col gap-2">
+      <span th:if="${!#strings.isEmpty(sec.background.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.background.eyebrow}">03 // FOUNDATION &amp; TRAINING</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface" th:text="${sec.background.title}">Background</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 site-grid items-stretch">
+      <article th:each="card : ${sec.background.cards}" th:if="${card != null and !#strings.isEmpty(card.title)}"
+               class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">
+            <span th:if="${!#strings.isEmpty(card.badge)}" th:text="${card.badge} + ' '"></span><span th:text="${card.title}">Card</span>
+          </h3>
+          <span th:if="${!#strings.isEmpty(card.icon)}" class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true" th:text="${card.icon}">school</span>
+        </header>
+
+        <div th:if="${card.style == 'stacked'}" class="flex flex-col gap-4">
+          <div th:each="entry : ${card.entries}" th:if="${entry != null}"
+               class="border-l-2 border-outline-variant pl-4 flex flex-col gap-1">
+            <span th:if="${!#strings.isEmpty(entry.label)}" class="font-mono text-label-sm text-primary uppercase" th:text="${entry.label}">Label</span>
+            <p th:if="${!#strings.isEmpty(entry.heading)}" class="font-title text-title-md text-on-surface" th:text="${entry.heading}">Heading</p>
+            <p th:if="${!#strings.isEmpty(entry.body)}" class="font-body text-body-sm text-on-surface-variant" th:text="${entry.body}">Body</p>
+          </div>
+        </div>
+
+        <ul th:unless="${card.style == 'stacked'}" class="flex flex-col gap-3">
+          <li th:each="entry : ${card.entries}" th:if="${entry != null}"
+              class="bg-surface border border-outline p-3 rounded-sm flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <span th:if="${!#strings.isEmpty(entry.label)}" class="font-mono text-label-sm text-primary uppercase" th:text="${entry.label}">Label</span>
+              <span th:if="${!#strings.isEmpty(entry.heading)}" class="font-title text-title-md text-on-surface" th:text="${entry.heading}">Heading</span>
+              <span th:if="${!#strings.isEmpty(entry.body)}" class="font-body text-body-sm text-on-surface-variant" th:text="${entry.body}">Body</span>
+            </div>
+            <span th:if="${!#strings.isEmpty(entry.badge)}" class="font-mono text-label-sm text-primary uppercase whitespace-nowrap" th:text="${entry.badge}">Badge</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section th:fragment="contact(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="lg:col-span-5 flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <span th:if="${!#strings.isEmpty(sec.contact.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.contact.eyebrow}">04 // CONNECT</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface" th:text="${sec.contact.title}">Resume &amp; Contact</h2>
+        <p th:if="${sec.contact.showIntro and !#strings.isEmpty(sec.contact.intro)}" class="font-body text-body-md text-on-surface-variant text-pretty" th:text="${sec.contact.intro}">Intro</p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <a th:if="${!#strings.isEmpty(sec.contact.email)}" th:href="'mailto:' + ${sec.contact.email}"
+           class="flex items-center justify-between bg-surface-container-low border border-outline px-5 py-3.5 rounded-sm text-on-surface hover:border-primary transition-colors site-card">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">mail</span>
+            <span class="font-body text-body-md" th:text="${sec.contact.email}">email</span>
+          </span>
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase">Email</span>
+        </a>
+
+        <a th:if="${!#strings.isEmpty(sec.contact.githubUrl)}" th:href="${sec.contact.githubUrl}" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between bg-surface-container-low border border-outline px-5 py-3.5 rounded-sm text-on-surface hover:border-primary transition-colors site-card">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">code</span>
+            <span class="font-body text-body-md" th:text="${#strings.replace(sec.contact.githubUrl, 'https://', '')}">github.com</span>
+          </span>
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase">GitHub</span>
+        </a>
+
+        <a th:each="link : ${sec.contact.links}" th:if="${link != null and link.visible and !#strings.isEmpty(link.href)}"
+           th:href="${link.href}" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between bg-surface-container-low border border-outline px-5 py-3.5 rounded-sm text-on-surface hover:border-primary transition-colors site-card">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true" th:text="${!#strings.isEmpty(link.icon) ? link.icon : 'link'}">link</span>
+            <span class="font-body text-body-md" th:text="${link.label}">Link</span>
+          </span>
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase" th:text="${!#strings.isEmpty(link.kind) ? link.kind : 'Link'}">Link</span>
+        </a>
+      </div>
+    </div>
+
+    <div th:if="${sec.contact.showForm}" class="hidden lg:block lg:col-span-7 bg-surface-container-low border border-outline rounded-sm p-6 md:p-8 site-card">
+      <h3 class="font-title text-title-lg text-on-surface uppercase mb-2" th:text="${sec.contact.formTitle}">Send a Message</h3>
+      <p class="font-body text-body-sm text-on-surface-variant mb-6" th:text="${sec.contact.formSubtitle}">Subtitle</p>
+
+      <form id="contact-form" class="flex flex-col gap-5" novalidate th:attr="data-contact-email=${sec.contact.email}">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase tracking-wider" th:text="${sec.contact.formNameLabel}">Your Name</span>
+            <input type="text" id="contact-name" name="name" required th:placeholder="${sec.contact.formNamePlaceholder}"
+                   class="w-full bg-surface border border-outline rounded-sm px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase tracking-wider" th:text="${sec.contact.formEmailLabel}">Email Address</span>
+            <input type="email" id="contact-email" name="email" required th:placeholder="${sec.contact.formEmailPlaceholder}"
+                   class="w-full bg-surface border border-outline rounded-sm px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+        <label class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-on-surface uppercase tracking-wider" th:text="${sec.contact.formMessageLabel}">Message</span>
+          <textarea id="contact-message" name="message" rows="4" required th:placeholder="${sec.contact.formMessagePlaceholder}"
+                    class="w-full bg-surface border border-outline rounded-sm px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        </label>
+        <p id="contact-status" class="font-body text-body-sm text-on-surface-variant" hidden></p>
+        <div class="flex items-center justify-end">
+          <button type="submit" id="contact-submit"
+                  class="site-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+            <span class="font-label text-label-lg" th:text="${sec.contact.formButtonLabel}">Send Inquiry</span>
+          </button>
+        </div>
+      </form>
+      <p class="font-mono text-label-sm text-on-surface-variant mt-4">This form opens your email app — no message is stored or sent by this website.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section th:fragment="about(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <span th:if="${!#strings.isEmpty(sec.about.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.about.eyebrow}">About</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.about.title}">About</h2>
+      <p th:if="${!#strings.isEmpty(sec.about.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.about.description}">Description</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div th:if="${sec.about.showImage and sec.about.imageAssetId != null and mediaUrls[sec.about.imageAssetId] != null}"
+           class="lg:col-span-5" th:classappend="${sec.about.imagePosition == 'right'} ? ' lg:order-2' : ''">
+        <img th:src="${mediaUrls[sec.about.imageAssetId]}" th:alt="${sec.about.imageAlt}"
+             class="w-full object-cover rounded-sm border border-outline site-img">
+      </div>
+      <div class="lg:col-span-7 flex flex-col gap-5">
+        <p th:each="para : ${sec.about.paragraphs}" th:if="${!#strings.isEmpty(para)}"
+           class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${para}">Paragraph</p>
+        <div th:if="${!#lists.isEmpty(sec.about.highlights)}" class="flex flex-wrap gap-2.5">
+          <span th:each="hl : ${sec.about.highlights}" th:if="${!#strings.isEmpty(hl)}"
+                class="inline-flex items-center bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface"
+                th:text="${hl}">Highlight</span>
+        </div>
+        <div th:if="${sec.about.cta != null and !#strings.isEmpty(sec.about.cta.label)}">
+          <a th:href="${sec.about.cta.href}"
+             class="site-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+            <span class="font-label text-label-lg" th:text="${sec.about.cta.label}">Button</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEXT / CUSTOM BLOCKS ================= -->
+<section th:fragment="blocks(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Heading</h2>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+    </div>
+
+    <th:block th:each="b : ${sec.blocks}" th:if="${b != null}">
+      <h2 th:if="${b.type.name() == 'HEADING' and (b.level == null or b.level == 1)}" class="font-headline text-headline-lg uppercase text-on-surface" th:text="${b.text}">Heading</h2>
+      <h3 th:if="${b.type.name() == 'HEADING' and b.level == 2}" class="font-headline text-headline-md uppercase text-on-surface" th:text="${b.text}">Heading</h3>
+      <h4 th:if="${b.type.name() == 'HEADING' and b.level == 3}" class="font-title text-title-lg text-on-surface" th:text="${b.text}">Heading</h4>
+      <p th:if="${b.type.name() == 'PARAGRAPH'}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${b.text}">Paragraph</p>
+      <ul th:if="${b.type.name() == 'BULLET_LIST'}" class="list-disc pl-5 font-body text-body-md text-on-surface-variant flex flex-col gap-1 max-w-prose">
+        <li th:each="item : ${b.items}" th:text="${item}">Item</li>
+      </ul>
+      <ol th:if="${b.type.name() == 'NUMBERED_LIST'}" class="list-decimal pl-5 font-body text-body-md text-on-surface-variant flex flex-col gap-1 max-w-prose">
+        <li th:each="item : ${b.items}" th:text="${item}">Item</li>
+      </ol>
+      <figure th:if="${b.type.name() == 'IMAGE' and b.assetId != null and mediaUrls[b.assetId] != null}" class="flex flex-col gap-2"
+              th:classappend="${b.widthPercent != null and b.widthPercent >= 90} ? ' w-full' : (${b.widthPercent != null and b.widthPercent >= 60} ? ' w-full md:w-3/4' : ' w-full md:w-1/2')">
+        <img th:src="${mediaUrls[b.assetId]}" th:alt="${b.alt}" class="w-full object-cover border border-outline site-img">
+        <figcaption th:if="${!#strings.isEmpty(b.caption)}" class="font-mono text-label-sm text-on-surface-variant" th:text="${b.caption}">Caption</figcaption>
+      </figure>
+      <div th:if="${b.type.name() == 'BUTTON' and !#strings.isEmpty(b.label)}">
+        <a th:href="${b.href}"
+           th:class="'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm uppercase tracking-wider ' + (${b.style == 'secondary'} ? 'bg-surface-container-low border border-outline text-on-surface hover:border-primary' : 'site-btn bg-primary text-on-primary hover:bg-on-primary-container')">
+          <span class="font-label text-label-lg" th:text="${b.label}">Button</span>
+        </a>
+      </div>
+      <blockquote th:if="${b.type.name() == 'QUOTE'}" class="border-l-2 border-primary pl-4 font-body text-body-lg text-on-surface max-w-prose" th:text="${b.text}">Quote</blockquote>
+      <hr th:if="${b.type.name() == 'DIVIDER'}" class="border-outline w-full">
+    </th:block>
+  </div>
+</section>
+
+<!-- ================= IMAGE + TEXT ================= -->
+<section th:fragment="imageText(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div th:if="${sec.imageAssetId != null and mediaUrls[sec.imageAssetId] != null}" class="lg:col-span-5"
+         th:classappend="${sec.imagePosition == 'right'} ? ' lg:order-2' : ''">
+      <img th:src="${mediaUrls[sec.imageAssetId]}" th:alt="${sec.imageAlt}" class="w-full object-cover border border-outline site-img">
+    </div>
+    <div class="lg:col-span-7 flex flex-col gap-4">
+      <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Heading</h2>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+      <th:block th:each="b : ${sec.blocks}" th:if="${b != null and b.type.name() == 'PARAGRAPH'}">
+        <p class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${b.text}">Paragraph</p>
+      </th:block>
+      <div th:if="${sec.button != null and !#strings.isEmpty(sec.button.label)}">
+        <a th:href="${sec.button.href}"
+           class="site-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+          <span class="font-label text-label-lg" th:text="${sec.button.label}">Button</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section th:fragment="gallery(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Gallery</h2>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 site-grid">
+      <figure th:each="g : ${sec.gallery}" th:if="${g != null and g.assetId != null and mediaUrls[g.assetId] != null}" class="flex flex-col gap-2">
+        <img th:src="${mediaUrls[g.assetId]}" th:alt="${g.alt}" class="w-full h-40 object-cover border border-outline site-img">
+        <figcaption th:if="${!#strings.isEmpty(g.caption)}" class="font-mono text-label-sm text-on-surface-variant" th:text="${g.caption}">Caption</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HIGHLIGHTS / STATS ================= -->
+<section th:fragment="stats(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Highlights</h2>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 site-grid">
+      <div th:each="st : ${sec.stats}" th:if="${st != null and (!#strings.isEmpty(st.value) or !#strings.isEmpty(st.label))}"
+           class="bg-surface-container-low border border-outline rounded-sm p-5 flex flex-col gap-1 site-card">
+        <span class="font-headline text-headline-lg text-primary tabular-nums" th:text="${st.value}">0</span>
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase" th:text="${st.label}">Label</span>
+        <span th:if="${!#strings.isEmpty(st.description)}" class="font-body text-body-sm text-on-surface-variant" th:text="${st.description}">Description</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUOTE ================= -->
+<section th:fragment="quote(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container">
+    <figure class="max-w-prose mx-auto text-center flex flex-col gap-3">
+      <blockquote class="font-headline text-headline-md md:text-headline-lg text-on-surface" th:text="${sec.quoteText}">Quote</blockquote>
+      <figcaption th:if="${!#strings.isEmpty(sec.quoteAttribution)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.quoteAttribution}">Attribution</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+<section th:fragment="cta(sec)" th:id="${sec.id}"
+         th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container">
+    <div class="bg-surface-container-low border border-outline rounded-sm p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 site-card">
+      <div class="flex flex-col gap-2">
+        <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Call to Action</h2>
+        <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+      </div>
+      <div th:if="${sec.button != null and !#strings.isEmpty(sec.button.label)}">
+        <a th:href="${sec.button.href}"
+           class="site-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm uppercase tracking-wider hover:bg-on-primary-container transition-colors whitespace-nowrap">
+          <span class="font-label text-label-lg" th:text="${sec.button.label}">Button</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

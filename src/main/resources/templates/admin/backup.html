@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Backup & Restore — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+  <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('backup')}"></aside>
+
+  <main class="flex-1 p-6 md:p-10 max-w-5xl flex flex-col gap-8">
+    <header class="flex flex-col gap-1 border-b border-outline pb-6">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">PUBLISHING</span>
+      <h1 class="font-headline text-headline-lg uppercase text-on-surface">Backup &amp; Restore</h1>
+    </header>
+
+    <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5"><p class="font-body text-body-sm" th:text="${success}">Saved.</p></div>
+    <div th:if="${error}" role="alert" class="bg-surface border border-error rounded-sm p-3.5"><p class="font-body text-body-sm text-error" th:text="${error}">Error.</p></div>
+
+    <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-3">
+      <h2 class="font-title text-title-lg uppercase text-on-surface">What Gets Backed Up</h2>
+      <ul class="list-disc pl-5 font-body text-body-sm text-on-surface-variant flex flex-col gap-1">
+        <li>Project cards — <code class="font-mono">data/case-studies/</code></li>
+        <li>Website content — <code class="font-mono">data/site-content/</code> (draft, published, revisions)</li>
+        <li>Media Library — <code class="font-mono">data/site-assets/</code> (uploaded images + index)</li>
+      </ul>
+      <p class="font-body text-body-sm text-on-surface-variant">
+        Backups go to the git-ignored <code class="font-mono">backups/data-yyyyMMdd-HHmmss/</code> folder.
+        <code class="font-mono">.env</code> is never included — keep your own secure copy of it.
+      </p>
+      <form th:action="@{/admin/backup/create}" method="post">
+        <button type="submit" class="site-btn inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-on-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span><span>Create Backup Now</span>
+        </button>
+      </form>
+      <p class="font-mono text-label-sm text-on-surface-variant">Command line equivalent: <span class="text-on-surface">.\backup-data.ps1</span></p>
+    </section>
+
+    <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-3">
+      <h2 class="font-title text-title-lg uppercase text-on-surface">Existing Backups</h2>
+      <p th:if="${#lists.isEmpty(backups)}" class="font-body text-body-sm text-on-surface-variant">No backups found yet.</p>
+      <ul th:unless="${#lists.isEmpty(backups)}" class="font-mono text-mono-sm text-on-surface flex flex-col gap-1">
+        <li th:each="b : ${backups}" th:text="${b}">data-...</li>
+      </ul>
+    </section>
+
+    <section class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-2">
+      <h2 class="font-title text-title-lg uppercase text-on-surface">Restoring</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">
+        Close the app, copy the files from the backup folder back into the matching <code class="font-mono">data/</code>
+        subfolder (overwrite), then start the app again. Old backups are never deleted automatically — remove the
+        ones you no longer need yourself.
+      </p>
+    </section>
+  </main>
+</div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

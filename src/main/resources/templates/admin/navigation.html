@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Navigation Editor — Admin Panel')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col md:flex-row">
+  <aside th:replace="~{fragments/admin-sidebar :: admin-sidebar('navigation')}"></aside>
+
+  <main class="flex-1 p-6 md:p-10 max-w-4xl flex flex-col gap-8">
+    <header class="flex flex-col gap-1 border-b border-outline pb-6">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">SITE MANAGEMENT</span>
+      <h1 class="font-headline text-headline-lg uppercase text-on-surface">Navigation Editor</h1>
+    </header>
+
+    <div th:if="${success}" role="status" class="bg-surface border border-success rounded-sm p-3.5"><p class="font-body text-body-sm" th:text="${success}">Saved.</p></div>
+    <div th:if="${errors}" role="alert" class="bg-surface border border-error rounded-sm p-3.5">
+      <ul class="list-disc pl-5 font-body text-body-sm text-error"><li th:each="e : ${errors}" th:text="${e}">Error</li></ul>
+    </div>
+
+    <form th:action="@{/admin/navigation}" th:object="${headerForm}" method="post" class="flex flex-col gap-5 bg-surface-container-low border border-outline rounded-sm p-6">
+      <div class="row2">
+        <div class="field"><label class="lbl">Brand text</label><input class="inp" type="text" th:field="*{brandText}" maxlength="60"></div>
+        <div class="field"><label class="lbl">Tagline</label><input class="inp" type="text" th:field="*{tagline}" maxlength="120"></div>
+      </div>
+      <div class="flex flex-wrap gap-5 items-end">
+        <label class="chk mb-0"><input type="checkbox" th:field="*{showTagline}"> Show tagline</label>
+        <label class="chk mb-0"><input type="checkbox" th:field="*{showYear}"> Show year badge</label>
+        <div class="field"><label class="lbl">Logo image (optional)</label>
+          <select class="inp" th:field="*{logoAssetId}">
+            <option value="">None</option>
+            <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-title">Navigation Items</div>
+      <p class="font-mono text-label-sm text-on-surface-variant">Links must be an #anchor (<span th:each="s : ${sections}" th:text="'#' + ${s.id} + ' '">#projects </span>) or an https:// URL. Hidden items stay in the list but are not shown.</p>
+      <div data-list data-prefix="nav" data-template="tpl-nav-row" class="flex flex-col gap-2">
+        <div th:each="item, it : *{nav}" data-item-row class="grid grid-cols-12 gap-2 items-center">
+          <input type="hidden" th:field="*{nav[__${it.index}__].id}" data-field="id">
+          <input class="inp col-span-4" type="text" placeholder="Label" th:field="*{nav[__${it.index}__].label}" data-field="label" maxlength="40">
+          <input class="inp col-span-5" type="text" placeholder="#anchor or https://..." th:field="*{nav[__${it.index}__].href}" data-field="href" maxlength="500">
+          <label class="chk col-span-2 mb-0"><input type="checkbox" th:checked="${item.visible}" data-field="visible"> Show</label>
+          <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+        </div>
+        <div><button type="button" data-add-row class="mini-btn">+ Add item</button></div>
+      </div>
+      <template id="tpl-nav-row">
+        <div data-item-row class="grid grid-cols-12 gap-2 items-center">
+          <input type="hidden" data-field="id" value="">
+          <input class="inp col-span-4" type="text" placeholder="Label" data-field="label" maxlength="40">
+          <input class="inp col-span-5" type="text" placeholder="#anchor or https://..." data-field="href" maxlength="500">
+          <label class="chk col-span-2 mb-0"><input type="checkbox" data-field="visible" checked> Show</label>
+          <button type="button" data-remove-row class="col-span-1 text-error material-symbols-outlined text-title-md">close</button>
+        </div>
+      </template>
+
+      <div class="flex items-center justify-between gap-3 pt-4 border-t border-outline">
+        <span class="font-mono text-label-sm text-on-surface-variant">Saves to the draft. Publish from Publishing Status.</span>
+        <button type="submit" class="site-btn inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span><span>Save Draft</span>
+        </button>
+      </div>
+    </form>
+  </main>
+</div>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/builder.js}"></script>
+</body>
+</html>
