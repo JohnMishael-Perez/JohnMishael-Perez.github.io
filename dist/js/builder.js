@@ -124,6 +124,9 @@
   // nested inside a row: <div data-list data-item-prefix="items" data-template="tpl-y">
   // add:    <button type="button" data-add-row> inside the list element
   // remove: <button type="button" data-remove-row> inside the row
+  // move:   <button type="button" data-move-row="up|down"> inside the row (also
+  //         works for scalar lists: an input with data-field="" is named with
+  //         the row prefix itself, e.g. projects.projectOrder[0])
 
   function directRows(list) {
     return Array.prototype.filter.call(list.children, function (c) {
@@ -142,7 +145,8 @@
       row.setAttribute('data-full-prefix', prefix);
       row.querySelectorAll('[data-field]').forEach(function (el) {
         if (el.closest('[data-item-row]') !== row) return;
-        el.name = prefix + '.' + el.getAttribute('data-field');
+        var field = el.getAttribute('data-field');
+        el.name = field ? prefix + '.' + field : prefix;
       });
       row.querySelectorAll('[data-list]').forEach(function (nested) {
         if (nested.closest('[data-item-row]') !== row) return;
@@ -163,6 +167,24 @@
 
   function initLists() {
     document.addEventListener('click', function (e) {
+      var mv = e.target.closest('[data-move-row]');
+      if (mv) {
+        var mrow = mv.closest('[data-item-row]');
+        if (!mrow || !mrow.parentElement) return;
+        var mparent = mrow.parentElement;
+        var dir = mv.getAttribute('data-move-row');
+        var sib = 'up' === dir ? mrow.previousElementSibling : mrow.nextElementSibling;
+        if (!sib || !sib.hasAttribute('data-item-row')) return;
+        if ('up' === dir) {
+          mparent.insertBefore(mrow, sib);
+        } else {
+          mparent.insertBefore(sib, mrow);
+        }
+        renumber(topList(mparent), null);
+        // Let the form's auto-save listeners know the order changed.
+        mrow.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
       var add = e.target.closest('[data-add-row]');
       if (add) {
         var list = add.closest('[data-list]');
