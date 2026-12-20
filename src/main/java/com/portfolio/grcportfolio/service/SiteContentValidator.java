@@ -327,6 +327,17 @@ public class SiteContentValidator {
         if (p.getImageAspect() != null && !Set.of("wide", "tall").contains(p.getImageAspect())) {
             errors.add(pfx + ": image aspect must be wide or tall.");
         }
+        if (p.getProjectOrder() != null) {
+            if (p.getProjectOrder().size() > 200) {
+                errors.add(pfx + ": too many project cards in the order list (max 200).");
+            }
+            for (String pid : p.getProjectOrder()) {
+                if (pid != null && pid.length() > 40) {
+                    errors.add(pfx + ": invalid project card id in the order list.");
+                    break;
+                }
+            }
+        }
     }
 
     private void validateSkills(List<String> errors, String pfx, SiteSection s) {

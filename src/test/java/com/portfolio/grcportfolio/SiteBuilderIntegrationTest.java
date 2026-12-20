@@ -1,9 +1,12 @@
 package com.portfolio.grcportfolio;
 
+import com.portfolio.grcportfolio.model.CaseStudyData;
+import com.portfolio.grcportfolio.model.CaseStudyStatus;
 import com.portfolio.grcportfolio.model.site.SiteContent;
 import com.portfolio.grcportfolio.model.site.SiteSection;
 import com.portfolio.grcportfolio.model.site.SiteSectionType;
 import com.portfolio.grcportfolio.service.SiteContentService;
+import com.portfolio.grcportfolio.store.FileCaseStudyStore;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
@@ -54,6 +57,7 @@ class SiteBuilderIntegrationTest {
 
     @Autowired MockMvc mvc;
     @Autowired SiteContentService siteService;
+    @Autowired FileCaseStudyStore caseStore;
 
     @Test
     void builderPagesRequireAuthentication() throws Exception {
@@ -299,5 +303,117 @@ class SiteBuilderIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("must be a hex color")));
         assertThat(publicBefore).contains(":root");
+    }
+
+    @Test
+    void skillsGroupOrderIsEditable() throws Exception {
+        // Builder panel shows move controls for groups
+        mvc.perform(get("/admin/builder?section=skills").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("data-move-row=\"up\"")));
+
+        // Save groups with "GRC Skills" first, "GRC Frameworks" second
+        mvc.perform(post("/admin/builder/sections/skills")
+                        .param("id", "skills").param("type", "SKILLS")
+                        .param("label", "Skills & Frameworks")
+                        .param("layout", "default").param("backgroundToken", "background")
+                        .param("textAlign", "left").param("visible", "true")
+                        .param("skills.title", "Skills & Frameworks")
+                        .param("skills.groups[0].id", "grp-skills")
+                        .param("skills.groups[0].name", "GRC Skills")
+                        .param("skills.groups[0].display", "chips")
+                        .param("skills.groups[0].code", "01")
+                        .param("skills.groups[0].items[0].label", "Risk Assessment")
+                        .param("skills.groups[1].id", "grp-frameworks")
+                        .param("skills.groups[1].name", "GRC Frameworks")
+                        .param("skills.groups[1].display", "rows")
+                        .param("skills.groups[1].code", "02")
+                        .param("skills.groups[1].items[0].label", "ISO/IEC 27001")
+                        .with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("success"));
+
+        var groups = siteService.findSection(siteService.getDraft(), "skills").orElseThrow()
+                .getSkills().getGroups();
+        assertThat(groups).hasSize(2);
+        assertThat(groups.get(0).getName()).isEqualTo("GRC Skills");
+        assertThat(groups.get(1).getName()).isEqualTo("GRC Frameworks");
+
+        // Preview renders the new group order
+        String preview = mvc.perform(get("/admin/preview").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(preview).contains("GRC Skills", "GRC Frameworks");
+        assertThat(preview.indexOf("GRC Skills")).isLessThan(preview.indexOf("GRC Frameworks"));
+    }
+
+    @Test
+    void projectCardOrderIsEditable() throws Exception {
+        caseStore.findAll().forEach(d -> caseStore.deleteBySlug(d.getSlug()));
+        CaseStudyData alpha = new CaseStudyData();
+        alpha.setSlug("order-alpha");
+        alpha.setTitle("Alpha Project");
+        alpha.setSummary("A");
+        alpha.setDriveUrl("https://drive.google.com/drive/folders/alpha1");
+        alpha.setStatus(CaseStudyStatus.PUBLISHED);
+        alpha.setFeatured(true);
+        alpha.setDisplayOrder(1);
+        alpha = caseStore.save(alpha);
+        CaseStudyData beta = new CaseStudyData();
+        beta.setSlug("order-beta");
+        beta.setTitle("Beta Project");
+        beta.setSummary("B");
+        beta.setDriveUrl("https://drive.google.com/drive/folders/beta1");
+        beta.setStatus(CaseStudyStatus.PUBLISHED);
+        beta.setFeatured(true);
+        beta.setDisplayOrder(2);
+        beta = caseStore.save(beta);
+
+        // Builder panel lists both cards in CMS order with hidden order inputs
+        String panel = mvc.perform(get("/admin/builder?section=projects").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(panel).contains("Alpha Project", "Beta Project")
+                .contains("projects.projectOrder[0]")
+                .contains("data-move-row=\"up\"");
+        assertThat(panel.indexOf("Alpha Project")).isLessThan(panel.indexOf("Beta Project"));
+
+        // Save the reversed order (Beta first) — draft only
+        mvc.perform(post("/admin/builder/sections/projects")
+                        .param("id", "projects").param("type", "PROJECTS")
+                        .param("label", "Projects & Labs")
+                        .param("layout", "default").param("backgroundToken", "background")
+                        .param("textAlign", "left").param("visible", "true")
+                        .param("projects.heading", "Case Studies")
+                        .param("projects.columns", "3").param("projects.imageAspect", "wide")
+                        .param("projects.showCategory", "true").param("projects.showTools", "true")
+                        .param("projects.showUpdated", "true").param("projects.showNote", "true")
+                        .param("projects.projectOrder[0]", String.valueOf(beta.getId()))
+                        .param("projects.projectOrder[1]", String.valueOf(alpha.getId()))
+                        .with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("success"));
+
+        SiteSection projectsSection = siteService.findSection(siteService.getDraft(), "projects").orElseThrow();
+        assertThat(projectsSection.getProjects().getProjectOrder())
+                .containsExactly(String.valueOf(beta.getId()), String.valueOf(alpha.getId()));
+
+        // Draft preview shows Beta before Alpha
+        String preview = mvc.perform(get("/admin/preview").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(preview).contains("Beta Project", "Alpha Project");
+        assertThat(preview.indexOf("Beta Project")).isLessThan(preview.indexOf("Alpha Project"));
+
+        // Publish -> public homepage uses the owner-chosen order
+        mvc.perform(post("/admin/publishing/publish")
+                        .with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("success"));
+        String home = mvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertThat(home).contains("Beta Project", "Alpha Project");
+        assertThat(home.indexOf("Beta Project")).isLessThan(home.indexOf("Alpha Project"));
     }
 }

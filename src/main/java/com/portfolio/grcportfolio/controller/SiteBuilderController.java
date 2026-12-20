@@ -4,6 +4,7 @@ import com.portfolio.grcportfolio.model.site.SiteContent;
 import com.portfolio.grcportfolio.model.site.SiteSection;
 import com.portfolio.grcportfolio.model.site.SiteSectionType;
 import com.portfolio.grcportfolio.service.SiteContentService;
+import com.portfolio.grcportfolio.service.SitePageService;
 import com.portfolio.grcportfolio.store.MediaLibraryStore;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -34,10 +35,13 @@ public class SiteBuilderController {
 
     private final SiteContentService service;
     private final MediaLibraryStore mediaStore;
+    private final SitePageService sitePageService;
 
-    public SiteBuilderController(SiteContentService service, MediaLibraryStore mediaStore) {
+    public SiteBuilderController(SiteContentService service, MediaLibraryStore mediaStore,
+                                 SitePageService sitePageService) {
         this.service = service;
         this.mediaStore = mediaStore;
+        this.sitePageService = sitePageService;
     }
 
     @GetMapping
@@ -67,6 +71,8 @@ public class SiteBuilderController {
             model.addAttribute("footerForm", draft.getFooter());
         }
         model.addAttribute("mediaItems", mediaStore.list());
+        // Published project cards in the draft's effective order (Projects panel).
+        model.addAttribute("orderedProjects", sitePageService.orderedProjects(draft));
         model.addAttribute("addableTypes", Arrays.stream(SiteSectionType.values())
                 .filter(SiteSectionType::isAddable).toList());
         model.addAttribute("dirty", service.isDirty());

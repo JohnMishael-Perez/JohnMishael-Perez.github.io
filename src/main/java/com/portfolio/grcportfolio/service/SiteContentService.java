@@ -273,6 +273,15 @@ public class SiteContentService {
                             && isBlank(e.getBody()) && isBlank(e.getBadge())));
             }
         }
+        if (s.getProjects() != null) {
+            if (s.getProjects().getProjectOrder() == null) s.getProjects().setProjectOrder(new ArrayList<>());
+            List<String> order = new ArrayList<>();
+            for (String pid : s.getProjects().getProjectOrder()) {
+                String t = pid == null ? "" : pid.trim();
+                if (!t.isEmpty() && !order.contains(t)) order.add(t);
+            }
+            s.getProjects().setProjectOrder(order);
+        }
         if (s.getContact() != null) {
             if (s.getContact().getLinks() == null) s.getContact().setLinks(new ArrayList<>());
             s.getContact().getLinks().removeIf(l -> l == null || (isBlank(l.getLabel()) && isBlank(l.getHref())));

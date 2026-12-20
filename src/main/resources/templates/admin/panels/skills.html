@@ -12,6 +12,13 @@
   <div data-list data-prefix="skills.groups" data-template="tpl-skill-group" class="flex flex-col gap-3">
     <div th:each="grp, gi : *{skills.groups}" data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
       <input type="hidden" th:field="*{skills.groups[__${gi.index}__].id}" data-field="id">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Group (use arrows to reorder)</span>
+        <span class="inline-flex gap-1">
+          <button type="button" data-move-row="up" class="mini-btn" title="Move group up" aria-label="Move group up">&uarr;</button>
+          <button type="button" data-move-row="down" class="mini-btn" title="Move group down" aria-label="Move group down">&darr;</button>
+        </span>
+      </div>
       <div class="row2">
         <div class="field"><label class="lbl">Group name</label><input class="inp" type="text" th:field="*{skills.groups[__${gi.index}__].name}" data-field="name" maxlength="80"></div>
         <div class="field"><label class="lbl">Display</label><select class="inp" th:field="*{skills.groups[__${gi.index}__].display}" data-field="display"><option value="chips">Chips</option><option value="rows">Rows</option></select></div>
@@ -38,6 +45,13 @@
   <template id="tpl-skill-group">
     <div data-item-row class="border border-outline rounded-sm p-3 flex flex-col gap-2">
       <input type="hidden" data-field="id" value="">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-label-sm text-on-surface-variant uppercase">Group (use arrows to reorder)</span>
+        <span class="inline-flex gap-1">
+          <button type="button" data-move-row="up" class="mini-btn" title="Move group up" aria-label="Move group up">&uarr;</button>
+          <button type="button" data-move-row="down" class="mini-btn" title="Move group down" aria-label="Move group down">&darr;</button>
+        </span>
+      </div>
       <div class="row2">
         <div class="field"><label class="lbl">Group name</label><input class="inp" type="text" data-field="name" maxlength="80"></div>
         <div class="field"><label class="lbl">Display</label><select class="inp" data-field="display"><option value="chips">Chips</option><option value="rows">Rows</option></select></div>

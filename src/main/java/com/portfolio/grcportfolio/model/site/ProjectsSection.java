@@ -1,8 +1,13 @@
 package com.portfolio.grcportfolio.model.site;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Presentation settings for the Projects & Labs section. The project cards
  * themselves stay in the existing project-card CMS (data/case-studies).
+ * {@code projectOrder} holds the owner-chosen card order (case-study ids);
+ * cards not listed fall back to the CMS order and are appended at the end.
  */
 public class ProjectsSection {
 
@@ -18,6 +23,7 @@ public class ProjectsSection {
     private boolean showTools = true;
     private boolean showUpdated = true;
     private boolean showNote = true;
+    private List<String> projectOrder = new ArrayList<>();
 
     public String getEyebrow() { return eyebrow; }
     public void setEyebrow(String eyebrow) { this.eyebrow = eyebrow; }
@@ -54,4 +60,7 @@ public class ProjectsSection {
 
     public boolean isShowNote() { return showNote; }
     public void setShowNote(boolean showNote) { this.showNote = showNote; }
+
+    public List<String> getProjectOrder() { return projectOrder; }
+    public void setProjectOrder(List<String> projectOrder) { this.projectOrder = projectOrder; }
 }

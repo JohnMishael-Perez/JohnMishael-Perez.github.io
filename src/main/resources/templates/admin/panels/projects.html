@@ -24,6 +24,18 @@
   <label class="chk"><input type="checkbox" th:field="*{projects.showUpdated}"> Show "UPDATED" date</label>
   <label class="chk"><input type="checkbox" th:field="*{projects.showNote}"> Show note card</label>
   <p class="font-mono text-label-sm text-on-surface-variant">Project cards are managed in Project Cards (the project CMS) — not here.</p>
+
+  <div class="panel-title">Project Card Order</div>
+  <p class="font-mono text-label-sm text-on-surface-variant">Use the arrows to change the homepage card order (first = top-left). New cards added later appear at the end.</p>
+  <div th:if="${#lists.isEmpty(orderedProjects)}" class="font-body text-body-sm text-on-surface-variant">No published project cards yet — add them in Project Cards first.</div>
+  <div data-list data-prefix="projects.projectOrder" class="flex flex-col gap-1.5">
+    <div th:each="p, pi : ${orderedProjects}" data-item-row class="flex items-center gap-1.5 border border-outline rounded-sm px-2.5 py-1.5 bg-surface">
+      <input type="hidden" th:name="|projects.projectOrder[${pi.index}]|" th:value="${p.id}" data-field="">
+      <span class="flex-1 font-body text-body-sm text-on-surface truncate" th:text="${p.title}">Project</span>
+      <button type="button" data-move-row="up" class="mini-btn" title="Move up" aria-label="Move up">&uarr;</button>
+      <button type="button" data-move-row="down" class="mini-btn" title="Move down" aria-label="Move down">&darr;</button>
+    </div>
+  </div>
 </div>
 </body>
 </html>
