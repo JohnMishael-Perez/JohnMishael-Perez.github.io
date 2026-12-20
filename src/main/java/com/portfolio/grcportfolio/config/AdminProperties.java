@@ -1,16 +1,16 @@
 package com.portfolio.grcportfolio.config;
 
-import jakarta.annotation.PostConstruct;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Binds the single initial administrator credential from environment variables
- * (ADMIN_USERNAME and ADMIN_PASSWORD_HASH). Startup fails hard if either is
- * missing or malformed.
+ * Legacy admin credential binding (ADMIN_USERNAME / ADMIN_PASSWORD_HASH from
+ * .env or the environment). These values are OPTIONAL: the admin password is
+ * normally created in the browser via the first-run setup page (/admin/setup)
+ * and stored BCrypt-hashed in data/admin/credentials.json. When present and no
+ * local credential file exists yet, these values still work as a fallback.
  *
- * Phase 3 limitation: a single in-memory admin account. No database, no
- * self-service password reset, no user enumeration protection beyond Spring
- * Security defaults. A persistent user table is deferred.
+ * The app starts even when nothing is configured; the login page then sends
+ * the owner to /admin/setup.
  */
 @ConfigurationProperties(prefix = "app.admin")
 public class AdminProperties {
@@ -26,26 +26,4 @@ public class AdminProperties {
     public String getPasswordHash() { return passwordHash; }
 
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
-
-    @PostConstruct
-    void validate() {
-        if (username == null || username.isBlank()) {
-            throw new IllegalStateException(
-                "ADMIN_USERNAME environment variable is required. " +
-                "See .env.example for setup instructions."
-            );
-        }
-        if (passwordHash == null || passwordHash.isBlank()) {
-            throw new IllegalStateException(
-                "ADMIN_PASSWORD_HASH environment variable is required. " +
-                "It must be a BCrypt hash beginning with $2a/, $2b/, or $2y/."
-            );
-        }
-        if (!passwordHash.startsWith("$2")) {
-            throw new IllegalStateException(
-                "ADMIN_PASSWORD_HASH must be a BCrypt hash. " +
-                "Plaintext passwords are not accepted."
-            );
-        }
-    }
 }

@@ -4,6 +4,7 @@ import com.portfolio.grcportfolio.dto.CaseStudyForm;
 import com.portfolio.grcportfolio.dto.CaseStudyView;
 import com.portfolio.grcportfolio.exception.ProjectNotFoundException;
 import com.portfolio.grcportfolio.model.CaseStudyStatus;
+import com.portfolio.grcportfolio.service.AdminCredentialService;
 import com.portfolio.grcportfolio.service.CaseStudyService;
 import com.portfolio.grcportfolio.service.SiteContentService;
 import jakarta.validation.Valid;
@@ -28,10 +29,13 @@ public class AdminController {
 
     private final CaseStudyService caseStudyService;
     private final SiteContentService siteContentService;
+    private final AdminCredentialService adminCredentials;
 
-    public AdminController(CaseStudyService caseStudyService, SiteContentService siteContentService) {
+    public AdminController(CaseStudyService caseStudyService, SiteContentService siteContentService,
+                           AdminCredentialService adminCredentials) {
         this.caseStudyService = caseStudyService;
         this.siteContentService = siteContentService;
+        this.adminCredentials = adminCredentials;
     }
 
     /**
@@ -64,8 +68,10 @@ public class AdminController {
     }
 
     @GetMapping("/login")
-    public String login(Principal principal) {
+    public String login(Principal principal, Model model) {
         if (principal != null) return "redirect:/admin/dashboard";
+        if (!adminCredentials.isConfigured()) return "redirect:/admin/setup";
+        model.addAttribute("setupAvailable", adminCredentials.isSetupAvailable());
         return "admin/login";
     }
 

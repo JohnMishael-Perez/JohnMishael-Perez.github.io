@@ -27,6 +27,13 @@
           <p class="font-body text-body-sm text-on-surface">You have been signed out.</p>
         </div>
 
+        <!-- First-run setup confirmation banner -->
+        <div th:if="${param.setup}" role="status"
+             class="bg-surface border border-success rounded-sm p-3.5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">check_circle</span>
+          <p class="font-body text-body-sm text-on-surface">Admin account created. Sign in with your new username and password.</p>
+        </div>
+
         <!-- Generic non-enumerating auth error banner -->
         <div th:if="${param.error}" role="alert"
              class="bg-surface border border-error rounded-sm p-3.5 flex items-start gap-3">
@@ -86,6 +93,9 @@
 
         <p class="font-mono text-label-sm text-on-surface-variant border-t border-outline pt-4">
           Protected by Spring Security: form login, CSRF, BCrypt password hashing, rate-limited attempts, and session fixation protection.
+        </p>
+        <p th:if="${setupAvailable}" class="font-mono text-label-sm text-on-surface-variant">
+          Still on the old .env password? <a th:href="@{/admin/setup}" class="text-primary hover:underline">Create a local admin password</a> — it takes over from .env immediately.
         </p>
       </div>
     </main>

@@ -83,7 +83,7 @@ public class SecurityConfig {
                     "/css/**", "/js/**", "/images/**", "/fonts/**",
                     "/favicon.ico", "/error"
                 ).permitAll()
-                .requestMatchers("/admin/login").permitAll()
+                .requestMatchers("/admin/login", "/admin/setup").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )

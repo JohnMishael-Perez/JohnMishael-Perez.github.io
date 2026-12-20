@@ -52,6 +52,7 @@
       <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
       <span>View Public Site</span>
     </a>
+    <a th:replace="~{fragments/admin-sidebar :: plainLink('/admin/account', 'password', 'Change Password', false)}"></a>
     <form th:action="@{/admin/logout}" method="post" class="inline">
       <button type="submit" class="flex items-center gap-2 font-mono text-mono-sm text-on-surface-variant hover:text-error uppercase w-full text-left">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>

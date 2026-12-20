@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Admin Setup — GRC Portfolio')}"></head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col justify-between px-6 py-8">
+
+    <header class="max-w-7xl w-full mx-auto flex items-center justify-between">
+      <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">GRC PORTFOLIO // ADMIN</span>
+      <a th:href="@{/}" class="font-mono text-mono-sm text-primary hover:underline uppercase">Return to Public Site</a>
+    </header>
+
+    <main class="w-full max-w-md mx-auto my-12">
+      <div class="bg-surface-container-low border border-outline rounded-sm p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-2 border-b border-outline pb-5">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">FIRST-RUN SETUP</span>
+          <h1 class="font-headline text-headline-lg uppercase text-on-surface">Create Admin Account</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Choose your admin username and password. The password is hashed (BCrypt) and saved only on this
+            computer in <span class="font-mono">data/admin/credentials.json</span> — it is never sent anywhere
+            and never stored as plain text.
+          </p>
+        </div>
+
+        <div th:if="${errors}" role="alert" class="bg-surface border border-error rounded-sm p-3.5">
+          <ul class="list-disc pl-5 font-body text-body-sm text-error">
+            <li th:each="e : ${errors}" th:text="${e}">Error</li>
+          </ul>
+        </div>
+
+        <form th:action="@{/admin/setup}" method="post" class="flex flex-col gap-5" autocomplete="off">
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase tracking-wider">Username</span>
+            <input type="text" name="username" th:value="${username}" required maxlength="40"
+                   autocapitalize="none" autocorrect="off" spellcheck="false"
+                   class="w-full bg-surface border border-outline rounded-sm px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase tracking-wider">Password (min 8 characters)</span>
+            <input type="password" name="password" required minlength="8" maxlength="100" autocomplete="new-password"
+                   class="w-full bg-surface border border-outline rounded-sm px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-on-surface uppercase tracking-wider">Confirm password</span>
+            <input type="password" name="confirm" required minlength="8" maxlength="100" autocomplete="new-password"
+                   class="w-full bg-surface border border-outline rounded-sm px-4 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <button type="submit"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3.5 rounded-sm uppercase tracking-wider hover:bg-on-primary-container transition-colors">
+            <span class="font-label text-label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <p class="font-mono text-label-sm text-on-surface-variant border-t border-outline pt-4">
+          Already set up? <a th:href="@{/admin/login}" class="text-primary hover:underline">Go to sign in</a>.
+        </p>
+      </div>
+    </main>
+
+    <footer class="max-w-7xl w-full mx-auto text-center">
+      <span class="font-mono text-label-sm text-on-surface-variant uppercase">Local owner setup · Available only until a password is created</span>
+    </footer>
+  </div>
+
+  <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -43,3 +43,6 @@ backups/
 # (published.json and data/site-assets/ are committed).
 data/site-content/draft.json
 data/site-content/revisions/
+
+# Local admin credential file (BCrypt hash of the admin password — never commit)
+data/admin/

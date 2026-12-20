@@ -47,6 +47,7 @@ class AdminCmsIntegrationTest {
         registry.add("app.admin.username", () -> TEST_ONLY_USERNAME);
         registry.add("app.admin.password-hash", () -> TEST_ONLY_PASSWORD_HASH);
         registry.add("app.data.dir", () -> DATA_DIR.toString());
+        registry.add("app.admin.data-dir", () -> DATA_DIR.resolve("admin").toString());
         registry.add("app.site.data-dir", () -> DATA_DIR.resolve("site-content").toString());
         registry.add("app.media.dir", () -> DATA_DIR.resolve("site-assets").toString());
     }
