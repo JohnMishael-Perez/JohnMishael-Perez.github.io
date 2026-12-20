@@ -11,7 +11,6 @@
     <div class="field"><label class="lbl">GitHub URL (https://)</label><input class="inp" type="text" th:field="*{contact.githubUrl}" maxlength="300"></div>
   </div>
   <label class="chk"><input type="checkbox" th:field="*{contact.showIntro}"> Show introduction</label>
-  <label class="chk"><input type="checkbox" th:field="*{contact.showForm}"> Show contact form panel (email-client form)</label>
 
   <div class="panel-title">Extra Links</div>
   <div data-list data-prefix="contact.links" data-template="tpl-contact-link" class="flex flex-col gap-2">
@@ -36,24 +35,6 @@
     </div>
   </template>
 
-  <div class="panel-title">Contact Form Labels</div>
-  <div class="row2">
-    <div class="field"><label class="lbl">Form title</label><input class="inp" type="text" th:field="*{contact.formTitle}" maxlength="80"></div>
-    <div class="field"><label class="lbl">Form subtitle</label><input class="inp" type="text" th:field="*{contact.formSubtitle}" maxlength="200"></div>
-  </div>
-  <div class="row2">
-    <div class="field"><label class="lbl">Name label</label><input class="inp" type="text" th:field="*{contact.formNameLabel}" maxlength="40"></div>
-    <div class="field"><label class="lbl">Name placeholder</label><input class="inp" type="text" th:field="*{contact.formNamePlaceholder}" maxlength="80"></div>
-  </div>
-  <div class="row2">
-    <div class="field"><label class="lbl">Email label</label><input class="inp" type="text" th:field="*{contact.formEmailLabel}" maxlength="40"></div>
-    <div class="field"><label class="lbl">Email placeholder</label><input class="inp" type="text" th:field="*{contact.formEmailPlaceholder}" maxlength="80"></div>
-  </div>
-  <div class="row2">
-    <div class="field"><label class="lbl">Message label</label><input class="inp" type="text" th:field="*{contact.formMessageLabel}" maxlength="40"></div>
-    <div class="field"><label class="lbl">Message placeholder</label><input class="inp" type="text" th:field="*{contact.formMessagePlaceholder}" maxlength="120"></div>
-  </div>
-  <div class="field"><label class="lbl">Submit button label</label><input class="inp" type="text" th:field="*{contact.formButtonLabel}" maxlength="40"></div>
 </div>
 </body>
 </html>
