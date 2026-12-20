@@ -22,7 +22,7 @@
             <div class="field"><label class="lbl">Label (optional)</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].label}" data-field="label" maxlength="80"></div>
             <div class="field"><label class="lbl">Heading</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].heading}" data-field="heading" maxlength="150"></div>
           </div>
-          <div class="field"><label class="lbl">Body text</label><textarea class="inp" rows="2" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].body}" data-field="body" maxlength="500"></textarea></div>
+          <div class="field"><label class="lbl">Body text</label><textarea class="inp" rows="2" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].body}" data-field="body" maxlength="2000"></textarea></div>
           <div class="row2">
             <div class="field"><label class="lbl">Badge (optional)</label><input class="inp" type="text" th:field="*{background.cards[__${ci.index}__].entries[__${ei.index}__].badge}" data-field="badge" maxlength="60"></div>
             <div class="flex items-end"><button type="button" data-remove-row class="mini-btn text-error">Remove entry</button></div>

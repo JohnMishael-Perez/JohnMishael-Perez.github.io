@@ -391,7 +391,7 @@ public class SiteContentValidator {
                 if (e == null) continue;
                 maxLen(errors, pfx + " entry label", e.getLabel(), 80);
                 maxLen(errors, pfx + " entry heading", e.getHeading(), 150);
-                maxLen(errors, pfx + " entry text", e.getBody(), 500);
+                maxLen(errors, pfx + " entry text", e.getBody(), 2000);
                 maxLen(errors, pfx + " entry badge", e.getBadge(), 60);
             }
         }
