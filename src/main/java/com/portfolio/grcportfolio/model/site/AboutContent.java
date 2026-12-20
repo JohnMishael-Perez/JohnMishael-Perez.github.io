@@ -15,7 +15,7 @@ public class AboutContent {
     private String imageAlt;
     private String imagePosition = "left";
     private boolean showImage = false;
-    private ButtonSpec cta;
+    private ButtonSpec cta = new ButtonSpec();
 
     public String getEyebrow() { return eyebrow; }
     public void setEyebrow(String eyebrow) { this.eyebrow = eyebrow; }

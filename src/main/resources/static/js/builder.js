@@ -6,7 +6,6 @@
   function initAutoSave() {
     var form = document.getElementById('section-form');
     var status = document.getElementById('save-status');
-    var errorsBox = document.getElementById('save-errors');
     var iframe = document.getElementById('preview-frame');
     if (!form || !status) return;
 
@@ -20,17 +19,19 @@
     }
 
     function showErrors(list) {
-      if (!errorsBox) return;
-      while (errorsBox.firstChild) errorsBox.removeChild(errorsBox.firstChild);
+      // Re-query each time: undo/redo can replace the form's inner HTML.
+      var box = document.getElementById('save-errors');
+      if (!box) return;
+      while (box.firstChild) box.removeChild(box.firstChild);
       if (!list || !list.length) {
-        errorsBox.classList.add('hidden');
+        box.classList.add('hidden');
         return;
       }
-      errorsBox.classList.remove('hidden');
+      box.classList.remove('hidden');
       list.forEach(function (msg) {
         var li = document.createElement('li');
         li.textContent = msg;
-        errorsBox.appendChild(li);
+        box.appendChild(li);
       });
     }
 
@@ -194,6 +195,7 @@
         var row = tpl.content.firstElementChild.cloneNode(true);
         list.appendChild(row);
         renumber(topList(list), null);
+        list.dispatchEvent(new Event('input', { bubbles: true }));
         return;
       }
       var rem = e.target.closest('[data-remove-row]');
@@ -202,7 +204,10 @@
         if (!row) return;
         var owner = row.parentElement;
         row.remove();
-        if (owner) renumber(topList(owner), null);
+        if (owner) {
+          renumber(topList(owner), null);
+          owner.dispatchEvent(new Event('input', { bubbles: true }));
+        }
       }
     });
   }
@@ -224,10 +229,111 @@
     });
   }
 
+  // ---- Undo / redo for the section form -----------------------------------
+  // Snapshots the whole section form (fields, selects, checkboxes and list
+  // rows) so text edits, add/remove row and row reordering can all be undone.
+  function initUndoRedo() {
+    var form = document.getElementById('section-form');
+    if (!form) return;
+    var undoBtn = document.querySelector('[data-undo]');
+    var redoBtn = document.querySelector('[data-redo]');
+    var undoStack = [];
+    var redoStack = [];
+    var timer = null;
+
+    function snapshot() {
+      var clone = form.cloneNode(true);
+      var live = form.querySelectorAll('input, textarea, select');
+      var copy = clone.querySelectorAll('input, textarea, select');
+      for (var i = 0; i < live.length && i < copy.length; i++) {
+        var l = live[i];
+        var c = copy[i];
+        if (l.tagName === 'SELECT') {
+          for (var j = 0; j < l.options.length && j < c.options.length; j++) {
+            if (l.options[j].selected) c.options[j].setAttribute('selected', '');
+            else c.options[j].removeAttribute('selected');
+          }
+        } else if (l.type === 'checkbox' || l.type === 'radio') {
+          if (l.checked) c.setAttribute('checked', '');
+          else c.removeAttribute('checked');
+        } else if (l.tagName === 'TEXTAREA') {
+          c.textContent = l.value;
+        } else {
+          c.setAttribute('value', l.value);
+        }
+      }
+      return clone.innerHTML;
+    }
+
+    function refreshButtons() {
+      if (undoBtn) undoBtn.disabled = undoStack.length <= 1;
+      if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function capture() {
+      var snap = snapshot();
+      if (undoStack.length && undoStack[undoStack.length - 1] === snap) return;
+      undoStack.push(snap);
+      if (undoStack.length > 50) undoStack.shift();
+      redoStack = [];
+      refreshButtons();
+    }
+
+    function scheduleCapture() {
+      clearTimeout(timer);
+      timer = setTimeout(capture, 450);
+    }
+
+    function apply(snap) {
+      form.innerHTML = snap;
+      // Let auto-save and the live preview pick up the restored state.
+      form.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function undo() {
+      if (undoStack.length <= 1) return;
+      clearTimeout(timer);
+      redoStack.push(undoStack.pop());
+      apply(undoStack[undoStack.length - 1]);
+      refreshButtons();
+    }
+
+    function redo() {
+      if (!redoStack.length) return;
+      clearTimeout(timer);
+      var snap = redoStack.pop();
+      undoStack.push(snap);
+      apply(snap);
+      refreshButtons();
+    }
+
+    form.addEventListener('input', scheduleCapture);
+    form.addEventListener('change', scheduleCapture);
+    if (undoBtn) undoBtn.addEventListener('click', undo);
+    if (redoBtn) redoBtn.addEventListener('click', redo);
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      var inField = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'
+        || t.tagName === 'SELECT' || t.isContentEditable);
+      if (inField || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+      var key = (e.key || '').toLowerCase();
+      if (key === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo(); else undo();
+      } else if (key === 'y') {
+        e.preventDefault();
+        redo();
+      }
+    });
+    capture();
+    refreshButtons();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initAutoSave();
     initDeviceModes();
     initLists();
     initColorSync();
+    initUndoRedo();
   });
 })();

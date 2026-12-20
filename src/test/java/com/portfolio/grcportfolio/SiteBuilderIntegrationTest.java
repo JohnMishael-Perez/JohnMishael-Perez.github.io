@@ -79,7 +79,10 @@ class SiteBuilderIntegrationTest {
                 .andExpect(content().string(containsString("hero.displayLine1")))
                 .andExpect(content().string(containsString("preview-frame")))
                 // The section form must submit the section name (label) itself
-                .andExpect(content().string(containsString("name=\"label\"")));
+                .andExpect(content().string(containsString("name=\"label\"")))
+                // Undo / redo buttons are present in the builder header
+                .andExpect(content().string(containsString("data-undo")))
+                .andExpect(content().string(containsString("data-redo")));
 
         mvc.perform(get("/admin/preview").with(user("admin").roles("ADMIN")))
                 .andExpect(status().isOk())
@@ -452,5 +455,41 @@ class SiteBuilderIntegrationTest {
                 .andExpect(content().string(containsString(
                         "First line<br>Second line &lt;script&gt;alert(1)&lt;/script&gt;")))
                 .andExpect(content().string(not(containsString("<script>alert(1)"))));
+    }
+
+    @Test
+    void aboutSectionPanelRendersAndSaves() throws Exception {
+        String id = siteService.addSection(SiteSectionType.ABOUT);
+
+        mvc.perform(post("/admin/builder/sections/" + id)
+                        .param("id", id).param("type", "ABOUT")
+                        .param("label", "About Me")
+                        .param("layout", "default").param("backgroundToken", "background")
+                        .param("textAlign", "left").param("visible", "true")
+                        .param("about.eyebrow", "ABOUT")
+                        .param("about.title", "About Me")
+                        .param("about.paragraphs", "First paragraph here.\nSecond paragraph here.")
+                        .param("about.cta.label", "").param("about.cta.href", "")
+                        .with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("success"));
+
+        mvc.perform(get("/admin/builder?section=" + id).with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("about.paragraphs")))
+                .andExpect(content().string(containsString("First paragraph here.")));
+
+        SiteSection about = siteService.findSection(siteService.getDraft(), id).orElseThrow();
+        assertThat(about.getAbout().getParagraphs())
+                .containsExactly("First paragraph here.", "Second paragraph here.");
+
+        mvc.perform(get("/admin/preview").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("First paragraph here.")))
+                .andExpect(content().string(containsString("Second paragraph here.")));
+
+        mvc.perform(post("/admin/builder/sections/" + id + "/delete")
+                        .with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(status().is3xxRedirection());
     }
 }

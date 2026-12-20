@@ -12,6 +12,10 @@
       <span th:unless="${dirty}" class="font-mono text-label-sm text-success uppercase">Draft matches published</span>
     </div>
     <div class="flex items-center gap-4 flex-wrap">
+      <span class="inline-flex items-center gap-1.5">
+        <button type="button" data-undo class="mini-btn" title="Undo (Ctrl+Z)" disabled>&#8630; Undo</button>
+        <button type="button" data-redo class="mini-btn" title="Redo (Ctrl+Y)" disabled>Redo &#8631;</button>
+      </span>
       <span id="save-status" class="font-mono text-label-sm uppercase text-on-surface-variant">Ready</span>
       <a th:href="@{/admin/preview}" target="_blank" rel="noopener" class="font-label text-label-md text-primary uppercase hover:underline">Open preview</a>
       <a th:href="@{/admin/publishing}" class="font-label text-label-md text-primary uppercase hover:underline">Publish…</a>
@@ -197,6 +201,7 @@
 
         <th:block th:switch="${selected.type.name()}">
           <th:block th:case="'HERO'"><th:block th:replace="~{admin/panels/hero :: panel}"></th:block></th:block>
+          <th:block th:case="'ABOUT'"><th:block th:replace="~{admin/panels/about :: panel}"></th:block></th:block>
           <th:block th:case="'PROJECTS'"><th:block th:replace="~{admin/panels/projects :: panel}"></th:block></th:block>
           <th:block th:case="'SKILLS'"><th:block th:replace="~{admin/panels/skills :: panel}"></th:block></th:block>
           <th:block th:case="'CATEGORY_LIST'"><th:block th:replace="~{admin/panels/skills :: panel}"></th:block></th:block>

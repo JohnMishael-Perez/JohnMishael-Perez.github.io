@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<div th:fragment="panel">
+  <div class="panel-title">About Me</div>
+  <div class="row2">
+    <div class="field"><label class="lbl">Eyebrow (small line above the title)</label><input class="inp" type="text" th:field="*{about.eyebrow}" maxlength="80"></div>
+    <div class="field"><label class="lbl">Title</label><input class="inp" type="text" th:field="*{about.title}" maxlength="150"></div>
+  </div>
+  <div class="field"><label class="lbl">Short description (optional)</label><textarea class="inp" rows="2" th:field="*{about.description}" maxlength="2000"></textarea></div>
+  <div class="field"><label class="lbl">Paragraphs (one per line)</label>
+    <textarea class="inp" rows="4" name="about.paragraphs" maxlength="9600"
+              th:with="paras=*{about.paragraphs}"
+              th:text="${#strings.listJoin(paras, '\n')}"></textarea>
+  </div>
+  <div class="field"><label class="lbl">Highlights (optional, one per line — shown as small chips)</label>
+    <textarea class="inp" rows="2" name="about.highlights" maxlength="1200"
+              th:with="hl=*{about.highlights}"
+              th:text="${#strings.listJoin(hl, '\n')}"></textarea>
+  </div>
+
+  <div class="panel-title">Image (optional)</div>
+  <label class="chk"><input type="checkbox" th:field="*{about.showImage}"> Show image</label>
+  <div class="field"><label class="lbl">Image (Media Library)</label>
+    <select class="inp" th:field="*{about.imageAssetId}">
+      <option value="">None</option>
+      <option th:each="m : ${mediaItems}" th:value="${m.id}" th:text="${m.originalName}">image</option>
+    </select>
+  </div>
+  <div class="row2">
+    <div class="field"><label class="lbl">Image alt text</label><input class="inp" type="text" th:field="*{about.imageAlt}" maxlength="200"></div>
+    <div class="field"><label class="lbl">Image position</label>
+      <select class="inp" th:field="*{about.imagePosition}"><option value="left">Left</option><option value="right">Right</option></select>
+    </div>
+  </div>
+
+  <div class="panel-title">Button (optional)</div>
+  <div class="row2">
+    <div class="field"><label class="lbl">Button label</label><input class="inp" type="text" th:field="*{about.cta.label}" maxlength="60"></div>
+    <div class="field"><label class="lbl">Button link (#anchor / https://)</label><input class="inp" type="text" th:field="*{about.cta.href}" maxlength="500"></div>
+  </div>
+</div>
+</body>
+</html>
