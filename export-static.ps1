@@ -1,5 +1,7 @@
-﻿$ErrorActionPreference = "Stop"
-$BASE_URL   = "http://localhost:8080"
+﻿param([string]$BaseUrl = "http://localhost:8080")
+
+$ErrorActionPreference = "Stop"
+$BASE_URL   = $BaseUrl.TrimEnd('/')
 $DIST       = "dist"
 $STATIC_SRC = "src\main\resources\static"
 

@@ -23,10 +23,13 @@ public class SitePageService {
 
     private final CaseStudyService caseStudyService;
     private final MediaLibraryStore mediaStore;
+    private final TextFormatter textFormatter;
 
-    public SitePageService(CaseStudyService caseStudyService, MediaLibraryStore mediaStore) {
+    public SitePageService(CaseStudyService caseStudyService, MediaLibraryStore mediaStore,
+                           TextFormatter textFormatter) {
         this.caseStudyService = caseStudyService;
         this.mediaStore = mediaStore;
+        this.textFormatter = textFormatter;
     }
 
     public void populate(Model model, SiteContent site, String themeHref, boolean localAdminLink) {
@@ -39,6 +42,8 @@ public class SitePageService {
 
         model.addAttribute("site", site);
         model.addAttribute("projects", projects);
+        // Body-text formatter: preserves line breaks, "- " bullets and "1. " numbered lists.
+        model.addAttribute("fmt", textFormatter);
         model.addAttribute("themeHref", themeHref);
         model.addAttribute("localAdminLink", localAdminLink);
         model.addAttribute("mediaUrls", mediaUrls);

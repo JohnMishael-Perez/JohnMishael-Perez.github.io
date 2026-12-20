@@ -118,7 +118,7 @@
       <div class="mt-8 md:mt-10 pt-6 md:pt-8 border-t border-outline grid grid-cols-1 lg:grid-cols-12 gap-8 items-end w-full">
         <div class="lg:col-span-6 flex flex-col gap-5">
           <h1 class="sr-only" th:text="${sec.hero.srHeading}">GRC Analyst Portfolio</h1>
-          <p th:if="${sec.hero.showIntro}" class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty" th:text="${sec.hero.intro}">Introduction</p>
+          <p th:if="${sec.hero.showIntro}" class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty" th:utext="${fmt.html(sec.hero.intro)}">Introduction</p>
           <div class="flex flex-wrap items-center gap-3 md:gap-4"
                th:classappend="${sec.textAlign == 'center'} ? ' justify-center' : (${sec.textAlign == 'right'} ? ' justify-end' : '')">
             <a th:if="${sec.hero.showPrimaryButton and sec.hero.primaryButton != null and !#strings.isEmpty(sec.hero.primaryButton.label)}"
@@ -148,7 +148,7 @@
     <div class="flex flex-col gap-2">
       <span th:if="${!#strings.isEmpty(sec.projects.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.projects.eyebrow}">01 // PROJECTS &amp; LABS</span>
       <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface" th:text="${sec.projects.heading}">Projects &amp; Labs</h2>
-      <p th:if="${!#strings.isEmpty(sec.projects.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.projects.description}">Description</p>
+      <p th:if="${!#strings.isEmpty(sec.projects.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.projects.description)}">Description</p>
     </div>
 
     <div th:if="${#lists.isEmpty(projects)}" class="bg-surface-container-low border border-dashed border-outline-variant rounded-sm p-8 text-center">
@@ -209,7 +209,7 @@
 
     <div th:if="${sec.projects.showNote and !#strings.isEmpty(sec.projects.noteText)}" class="bg-surface-container-low border border-outline rounded-sm p-6 md:p-8 site-card">
       <h3 class="font-headline text-headline-md uppercase tracking-wide text-on-surface mb-3" th:text="${sec.projects.noteHeading}">Note</h3>
-      <p class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.projects.noteText}">Note text</p>
+      <p class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.projects.noteText)}">Note text</p>
     </div>
   </div>
 </section>
@@ -222,7 +222,7 @@
       <div class="flex flex-col gap-2">
         <span th:if="${sec.type.name() == 'SKILLS' and !#strings.isEmpty(sec.skills.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.skills.eyebrow}">02 // CAPABILITIES MATRIX</span>
         <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface" th:text="${sec.skills.title}">Skills &amp; Frameworks</h2>
-        <p th:if="${!#strings.isEmpty(sec.skills.intro)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.skills.intro}">Intro</p>
+        <p th:if="${!#strings.isEmpty(sec.skills.intro)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.skills.intro)}">Intro</p>
       </div>
       <div th:if="${sec.type.name() == 'SKILLS' and sec.skills.showLegend}" class="flex flex-wrap items-center gap-4 text-body-sm text-on-surface-variant">
         <span class="inline-flex items-center gap-1.5 font-mono text-label-sm"><span class="w-2 h-2 rounded-full bg-success"></span> Applied</span>
@@ -287,7 +287,7 @@
                class="border-l-2 border-outline-variant pl-4 flex flex-col gap-1">
             <span th:if="${!#strings.isEmpty(entry.label)}" class="font-mono text-label-sm text-primary uppercase" th:text="${entry.label}">Label</span>
             <p th:if="${!#strings.isEmpty(entry.heading)}" class="font-title text-title-md text-on-surface" th:text="${entry.heading}">Heading</p>
-            <p th:if="${!#strings.isEmpty(entry.body)}" class="font-body text-body-sm text-on-surface-variant" th:text="${entry.body}">Body</p>
+            <p th:if="${!#strings.isEmpty(entry.body)}" class="font-body text-body-sm text-on-surface-variant" th:utext="${fmt.html(entry.body)}">Body</p>
           </div>
         </div>
 
@@ -297,7 +297,7 @@
             <div class="flex flex-col gap-0.5">
               <span th:if="${!#strings.isEmpty(entry.label)}" class="font-mono text-label-sm text-primary uppercase" th:text="${entry.label}">Label</span>
               <span th:if="${!#strings.isEmpty(entry.heading)}" class="font-title text-title-md text-on-surface" th:text="${entry.heading}">Heading</span>
-              <span th:if="${!#strings.isEmpty(entry.body)}" class="font-body text-body-sm text-on-surface-variant" th:text="${entry.body}">Body</span>
+              <span th:if="${!#strings.isEmpty(entry.body)}" class="font-body text-body-sm text-on-surface-variant" th:utext="${fmt.html(entry.body)}">Body</span>
             </div>
             <span th:if="${!#strings.isEmpty(entry.badge)}" class="font-mono text-label-sm text-primary uppercase whitespace-nowrap" th:text="${entry.badge}">Badge</span>
           </li>
@@ -315,7 +315,7 @@
       <div class="flex flex-col gap-2">
         <span th:if="${!#strings.isEmpty(sec.contact.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.contact.eyebrow}">04 // CONNECT</span>
         <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface" th:text="${sec.contact.title}">Resume &amp; Contact</h2>
-        <p th:if="${sec.contact.showIntro and !#strings.isEmpty(sec.contact.intro)}" class="font-body text-body-md text-on-surface-variant text-pretty" th:text="${sec.contact.intro}">Intro</p>
+        <p th:if="${sec.contact.showIntro and !#strings.isEmpty(sec.contact.intro)}" class="font-body text-body-md text-on-surface-variant text-pretty" th:utext="${fmt.html(sec.contact.intro)}">Intro</p>
       </div>
 
       <div class="flex flex-col gap-3">
@@ -391,7 +391,7 @@
     <div class="flex flex-col gap-2">
       <span th:if="${!#strings.isEmpty(sec.about.eyebrow)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.about.eyebrow}">About</span>
       <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.about.title}">About</h2>
-      <p th:if="${!#strings.isEmpty(sec.about.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.about.description}">Description</p>
+      <p th:if="${!#strings.isEmpty(sec.about.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.about.description)}">Description</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -402,7 +402,7 @@
       </div>
       <div class="lg:col-span-7 flex flex-col gap-5">
         <p th:each="para : ${sec.about.paragraphs}" th:if="${!#strings.isEmpty(para)}"
-           class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${para}">Paragraph</p>
+           class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(para)}">Paragraph</p>
         <div th:if="${!#lists.isEmpty(sec.about.highlights)}" class="flex flex-wrap gap-2.5">
           <span th:each="hl : ${sec.about.highlights}" th:if="${!#strings.isEmpty(hl)}"
                 class="inline-flex items-center bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface"
@@ -425,14 +425,14 @@
   <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-6">
     <div class="flex flex-col gap-2">
       <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Heading</h2>
-      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.description)}">Description</p>
     </div>
 
     <th:block th:each="b : ${sec.blocks}" th:if="${b != null}">
       <h2 th:if="${b.type.name() == 'HEADING' and (b.level == null or b.level == 1)}" class="font-headline text-headline-lg uppercase text-on-surface" th:text="${b.text}">Heading</h2>
       <h3 th:if="${b.type.name() == 'HEADING' and b.level == 2}" class="font-headline text-headline-md uppercase text-on-surface" th:text="${b.text}">Heading</h3>
       <h4 th:if="${b.type.name() == 'HEADING' and b.level == 3}" class="font-title text-title-lg text-on-surface" th:text="${b.text}">Heading</h4>
-      <p th:if="${b.type.name() == 'PARAGRAPH'}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${b.text}">Paragraph</p>
+      <p th:if="${b.type.name() == 'PARAGRAPH'}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(b.text)}">Paragraph</p>
       <ul th:if="${b.type.name() == 'BULLET_LIST'}" class="list-disc pl-5 font-body text-body-md text-on-surface-variant flex flex-col gap-1 max-w-prose">
         <li th:each="item : ${b.items}" th:text="${item}">Item</li>
       </ul>
@@ -450,7 +450,7 @@
           <span class="font-label text-label-lg" th:text="${b.label}">Button</span>
         </a>
       </div>
-      <blockquote th:if="${b.type.name() == 'QUOTE'}" class="border-l-2 border-primary pl-4 font-body text-body-lg text-on-surface max-w-prose" th:text="${b.text}">Quote</blockquote>
+      <blockquote th:if="${b.type.name() == 'QUOTE'}" class="border-l-2 border-primary pl-4 font-body text-body-lg text-on-surface max-w-prose" th:utext="${fmt.html(b.text)}">Quote</blockquote>
       <hr th:if="${b.type.name() == 'DIVIDER'}" class="border-outline w-full">
     </th:block>
   </div>
@@ -466,9 +466,9 @@
     </div>
     <div class="lg:col-span-7 flex flex-col gap-4">
       <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Heading</h2>
-      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.description)}">Description</p>
       <th:block th:each="b : ${sec.blocks}" th:if="${b != null and b.type.name() == 'PARAGRAPH'}">
-        <p class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${b.text}">Paragraph</p>
+        <p class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(b.text)}">Paragraph</p>
       </th:block>
       <div th:if="${sec.button != null and !#strings.isEmpty(sec.button.label)}">
         <a th:href="${sec.button.href}"
@@ -486,7 +486,7 @@
   <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8">
     <div class="flex flex-col gap-2">
       <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Gallery</h2>
-      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.description)}">Description</p>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-3 site-grid">
       <figure th:each="g : ${sec.gallery}" th:if="${g != null and g.assetId != null and mediaUrls[g.assetId] != null}" class="flex flex-col gap-2">
@@ -503,7 +503,7 @@
   <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8">
     <div class="flex flex-col gap-2">
       <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Highlights</h2>
-      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+      <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.description)}">Description</p>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 site-grid">
       <div th:each="st : ${sec.stats}" th:if="${st != null and (!#strings.isEmpty(st.value) or !#strings.isEmpty(st.label))}"
@@ -521,7 +521,7 @@
          th:class="(${sec.backgroundToken} == 'alternate' ? 'bg-surface-container-low ' : 'bg-surface ') + 'py-12 md:py-section border-b border-outline site-section'">
   <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container">
     <figure class="max-w-prose mx-auto text-center flex flex-col gap-3">
-      <blockquote class="font-headline text-headline-md md:text-headline-lg text-on-surface" th:text="${sec.quoteText}">Quote</blockquote>
+      <blockquote class="font-headline text-headline-md md:text-headline-lg text-on-surface" th:utext="${fmt.html(sec.quoteText)}">Quote</blockquote>
       <figcaption th:if="${!#strings.isEmpty(sec.quoteAttribution)}" class="font-mono text-mono-sm text-primary uppercase tracking-widest" th:text="${sec.quoteAttribution}">Attribution</figcaption>
     </figure>
   </div>
@@ -534,7 +534,7 @@
     <div class="bg-surface-container-low border border-outline rounded-sm p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 site-card">
       <div class="flex flex-col gap-2">
         <h2 th:if="${!#strings.isEmpty(sec.heading)}" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface" th:text="${sec.heading}">Call to Action</h2>
-        <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:text="${sec.description}">Description</p>
+        <p th:if="${!#strings.isEmpty(sec.description)}" class="font-body text-body-md text-on-surface-variant max-w-prose" th:utext="${fmt.html(sec.description)}">Description</p>
       </div>
       <div th:if="${sec.button != null and !#strings.isEmpty(sec.button.label)}">
         <a th:href="${sec.button.href}"

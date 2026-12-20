@@ -416,4 +416,41 @@ class SiteBuilderIntegrationTest {
         assertThat(home).contains("Beta Project", "Alpha Project");
         assertThat(home.indexOf("Beta Project")).isLessThan(home.indexOf("Alpha Project"));
     }
+
+    @Test
+    void multilineBodyTextRendersLineBreaksAndLists() throws Exception {
+        mvc.perform(post("/admin/builder/sections/background")
+                        .param("id", "background").param("type", "BACKGROUND")
+                        .param("label", "Background")
+                        .param("layout", "default").param("backgroundToken", "background")
+                        .param("textAlign", "left").param("visible", "true")
+                        .param("background.title", "Foundation & Training")
+                        .param("background.cards[0].id", "bg-1")
+                        .param("background.cards[0].badge", "01")
+                        .param("background.cards[0].title", "Networking")
+                        .param("background.cards[0].style", "list")
+                        .param("background.cards[0].icon", "school")
+                        .param("background.cards[0].entries[0].label", "TRAINING")
+                        .param("background.cards[0].entries[0].heading", "Networking")
+                        .param("background.cards[0].entries[0].body",
+                                "- Networking Fundamentals\n"
+                                + "- Self-studied CompTIA Security+ topics through instructor-led YouTube tutorials.")
+                        .param("background.cards[0].entries[1].label", "NOTES")
+                        .param("background.cards[0].entries[1].heading", "Wrap")
+                        .param("background.cards[0].entries[1].body",
+                                "First line\nSecond line <script>alert(1)</script>")
+                        .with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(flash().attributeExists("success"));
+
+        mvc.perform(get("/admin/preview").with(user("admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(
+                        "<ul class=\"list-disc pl-5 flex flex-col gap-1\">"
+                        + "<li>Networking Fundamentals</li>"
+                        + "<li>Self-studied CompTIA Security+ topics through instructor-led YouTube tutorials.</li></ul>")))
+                .andExpect(content().string(containsString(
+                        "First line<br>Second line &lt;script&gt;alert(1)&lt;/script&gt;")))
+                .andExpect(content().string(not(containsString("<script>alert(1)"))));
+    }
 }
