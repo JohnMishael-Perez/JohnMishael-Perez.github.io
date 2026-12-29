@@ -1,0 +1,604 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRC Analyst Portfolio — JOHN MISHAEL C. PEREZ</title>
+
+  <!-- Static-site Content-Security-Policy. GitHub Pages cannot send custom
+       HTTP headers, so the exported site relies on this meta policy (same
+       directives as the local Spring Security header, minus frame-ancestors
+       which meta elements cannot enforce). Keep in sync with SecurityConfig. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'">
+
+  <meta name="description" content="An entry-level, AI-assisted GRC practitioner building foundational skills in information security risk assessment, ISO/IEC 27001:2022 reference study, and clear security documentation through simulated portfolio projects and homelabs.">
+  <meta property="og:title" content="GRC Analyst Portfolio — JOHN MISHAEL C. PEREZ">
+  <meta property="og:description" content="An entry-level, AI-assisted GRC practitioner building foundational skills in information security risk assessment, ISO/IEC 27001:2022 reference study, and clear security documentation through simulated portfolio projects and homelabs.">
+  
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container py-3 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-6">
+      <a href="#home" class="flex items-center gap-2 font-mono text-mono-sm text-on-surface uppercase tracking-widest">
+        
+        <span>GRC PORTFOLIO</span>
+      </a>
+      <span class="hidden lg:inline-block font-body text-body-sm text-on-surface-variant">Governance. Risk. Compliance.</span>
+    </div>
+
+    <nav aria-label="Primary Navigation" class="hidden md:flex flex-wrap items-center gap-4 lg:gap-6">
+      <a href="#home"
+         class="font-label text-label-md uppercase tracking-wider text-primary">Home</a><a href="#about"
+         class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface">About</a><a href="#projects"
+         class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface">Projects</a><a href="#skills"
+         class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface">Skills</a><a href="#background"
+         class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface">Background</a><a href="#contact"
+         class="font-label text-label-md uppercase tracking-wider text-on-surface-variant hover:text-on-surface">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2026</span>
+      <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation menu"
+              aria-controls="mobile-nav" aria-expanded="false"
+              class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-surface-container-low border border-outline rounded-sm text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" hidden aria-label="Mobile Navigation"
+       class="md:hidden border-t border-outline bg-surface-container-low px-5 py-4 flex flex-col gap-3">
+    <a href="#home"
+       class="font-label text-label-lg uppercase text-primary py-1">Home</a><a href="#about"
+       class="font-label text-label-lg uppercase text-on-surface py-1">About</a><a href="#projects"
+       class="font-label text-label-lg uppercase text-on-surface py-1">Projects</a><a href="#skills"
+       class="font-label text-label-lg uppercase text-on-surface py-1">Skills</a><a href="#background"
+       class="font-label text-label-lg uppercase text-on-surface py-1">Background</a><a href="#contact"
+       class="font-label text-label-lg uppercase text-on-surface py-1">Contact</a>
+  </nav>
+</header>
+
+  <main>
+    
+      
+        
+          <section id="home"
+         class="bg-surface relative overflow-hidden border-b border-outline">
+
+  
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container pt-10 pb-10 md:pt-12 md:pb-16">
+    <div class="flex items-center justify-between text-on-surface-variant mb-6">
+      <span class="font-mono text-mono-sm uppercase tracking-widest">Future Specialization: AI GOVERNANCE</span>
+      <div class="hidden sm:flex items-center gap-3">
+        <span class="w-12 h-px bg-outline-variant"></span>
+        <span class="font-mono text-mono-sm uppercase tracking-widest text-primary">Information Security | ISO/IEC 27001:2022</span>
+      </div>
+    </div>
+
+    <div class="relative flex flex-col items-center justify-center py-2 md:py-10">
+      <div aria-hidden="true" class="w-full text-center select-none pointer-events-none z-0">
+        <p class="font-display text-display-hero-mobile md:text-display-lg lg:text-display-hero uppercase text-primary tracking-tight leading-none">ASPIRING GRC ANALYST</p>
+        <p class="font-display text-display-hero-mobile md:text-display-lg lg:text-display-hero uppercase text-primary tracking-tight leading-none mt-1 md:mt-2">PORTFOLIO</p>
+      </div>
+
+      
+
+      <div class="mt-8 md:mt-10 pt-6 md:pt-8 border-t border-outline grid grid-cols-1 lg:grid-cols-12 gap-8 items-end w-full">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <h1 class="sr-only">GRC Analyst Portfolio</h1>
+          <p class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">“I built this portfolio to show how I think as I learn GRC, using AI-assisted samples and fictional data to assess risks, challenge policies, identify gaps, and determine what needs to change.”</p>
+          <div class="flex flex-wrap items-center gap-3 md:gap-4">
+            <a href="#projects"
+               class="site-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-5 md:px-6 py-2.5 md:py-3 rounded-sm uppercase tracking-wider transition-colors hover:bg-on-primary-container">
+              <span class="font-label text-label-lg">VIEW PROJECTS</span>
+            </a>
+            
+          </div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col lg:items-end justify-end gap-2">
+          <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-widest">PRESENTED BY:</span>
+          <p class="font-headline text-headline-md lg:text-headline-lg uppercase tracking-wide text-on-surface">JOHN MISHAEL C. PEREZ</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+    
+      
+        
+          
+          <section id="about"
+         class="bg-surface py-12 md:py-section border-b border-outline site-section">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">ABOUT</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-on-surface">About Me</h2>
+      
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <div class="flex flex-col gap-6  lg:col-span-12">
+        <div class="grid grid-cols-1 gap-x-10 gap-y-6  lg:grid-cols-2">
+          <p class="font-body text-body-md text-on-surface-variant">I&#39;m John Mishael C. Perez, a cybersecurity student pursuing a career in Governance, Risk, and Compliance (GRC), with AI Governance as my long-term goal. I aim to help businesses protect their financial assets, manage risks, and achieve their objectives by aligning business goals with technical security requirements.</p>
+          <p class="font-body text-body-md text-on-surface-variant">As an AI-Assisted Entry-Level GRC Analyst, I use AI tools to support research, improve efficiency, and assist with documentation. I follow strict safeguards, including human supervision and decision-making, fictional data only, and careful verification of financial and technical information. I see AI as a tool to support my work, not replace human judgment.</p>
+          <p class="font-body text-body-md text-on-surface-variant">I am actively seeking entry-level GRC opportunities, particularly in documentation, audit support, risk assessment, and compliance. As a student, I want to move beyond textbooks and tutorials, apply my knowledge in real business environments, and learn from actual GRC practices. My goal is to grow professionally and eventually contribute to responsible AI adoption and governance.</p>
+        </div>
+        
+        
+      </div>
+    </div>
+  </div>
+</section>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+    
+      
+        
+          
+          
+          <section id="projects"
+         class="bg-surface py-12 md:py-section border-b border-outline site-section">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8 md:gap-12">
+    <div class="flex flex-col gap-2">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">01 // PROJECTS &amp; LABS</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface">Projects &amp; Labs</h2>
+      <p class="font-body text-body-md text-on-surface-variant max-w-prose">Personal simulated GRC projects and homelabs. Click a card to open the project folder or file in Google Drive.</p>
+    </div>
+
+    
+
+    <div class="grid grid-cols-1 site-grid items-stretch md:grid-cols-2 lg:grid-cols-3">
+      <a href="https://drive.google.com/drive/folders/1rJ3gqd7r_0WQPOJsyu5Bo-RbFzrKbqnf?usp=sharing"
+         target="_blank" rel="noopener noreferrer"
+         class="group bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-6 h-full transition-colors hover:border-primary site-card">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <span role="status" class="inline-flex items-center bg-primary-container text-on-primary-container border border-primary px-2.5 py-1 rounded-sm uppercase">
+              <span class="font-mono text-label-sm">PERSONAL PROJECT</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Capstone Project</span>
+          </div>
+
+          <div class="bg-surface border border-outline rounded-sm overflow-hidden">
+            <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR5uvmYl7vavjctuy6yfiCGJQjE_1MU-OYYiGLmAK646z30zmqXq6a_nfA&amp;s=10" alt="Project preview"
+                   class="w-full site-img h-40 object-cover">
+            </div>
+            
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-title-lg text-on-surface">QuestCast Live Inc. — Mock ISO Implementation (Work In Progress)</h3>
+            <p class="font-body text-body-md text-on-surface-variant">This GRC capstone project simulates an end-to-end management system implementation across ISO Clauses 4 through 10 for QuestCast Live Inc., a fictional gaming livestreaming startup based in Quezon City, Philippines. The project builds complete governance policies, risk assessments, operational controls, and simulated internal audits from scratch.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 pt-4 border-t border-outline">
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">ISO/IEC 27001:2022</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">Google Sheets / Docs</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">My First Biggest Project</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">ISMS Scope Statement</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary uppercase group-hover:underline">
+              <span>Open in Google Drive</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+            </span>
+            <span class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap">UPDATED 2026-12-29</span>
+          </div>
+        </div>
+      </a><a href="https://drive.google.com/drive/folders/1pIvmR2eVeKJA3aEaiUWe9FI7dvgEsgeC?usp=sharing"
+         target="_blank" rel="noopener noreferrer"
+         class="group bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col justify-between gap-6 h-full transition-colors hover:border-primary site-card">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <span role="status" class="inline-flex items-center bg-primary-container text-on-primary-container border border-primary px-2.5 py-1 rounded-sm uppercase">
+              <span class="font-mono text-label-sm">PERSONAL PROJECT</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Risk Management</span>
+          </div>
+
+          <div class="bg-surface border border-outline rounded-sm overflow-hidden">
+            <div>
+              <img src="/images/risk-management-cover.jpg" alt="Project preview"
+                   class="w-full site-img h-40 object-cover">
+            </div>
+            
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h3 class="font-title text-title-lg text-on-surface">GRC Risk Assessment &amp; Register | Harborline Talent Solutions (Simulated Project)</h3>
+            <p class="font-body text-body-md text-on-surface-variant">A simulated GRC project focused on identifying business risks, reviewing existing controls, and recommending practical improvements using basic ISO 27001:2022 references.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 pt-4 border-t border-outline">
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">Google Docs / Google Sheets</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">ISO 27001:2022</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">Risk Assessment Matrix</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">Risk Register</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">CIA Triad</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">Likelihood &amp; Impact Scoring</span><span class="font-mono text-label-sm text-on-surface-variant border border-outline px-2 py-0.5 rounded-sm">Risk Treatment Planning</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary uppercase group-hover:underline">
+              <span>Open in Google Drive</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+            </span>
+            <span class="font-mono text-label-sm text-on-surface-variant whitespace-nowrap">UPDATED 2026-12-20</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="bg-surface-container-low border border-outline rounded-sm p-6 md:p-8 site-card">
+      <h3 class="font-headline text-headline-md uppercase tracking-wide text-on-surface mb-3">Note</h3>
+      <p class="font-body text-body-md text-on-surface-variant max-w-prose">These are personal, simulated GRC exercises and homelabs. Each card opens the corresponding Google Drive folder or file in a new tab. No client engagements or formal audits are represented.</p>
+    </div>
+  </div>
+</section>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+    
+      
+        
+          
+          
+          
+          <section id="skills"
+         class="bg-surface py-12 md:py-section border-b border-outline site-section">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8 md:gap-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">02 // CAPABILITIES MATRIX</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface">Skills &amp; Tools</h2>
+        
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-body-sm text-on-surface-variant">
+        <span class="inline-flex items-center gap-1.5 font-mono text-label-sm"><span class="w-2 h-2 rounded-full bg-success"></span> Applied</span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-label-sm"><span class="w-2 h-2 rounded-full bg-primary"></span> Familiar</span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-label-sm"><span class="w-2 h-2 rounded-full bg-warning"></span> Learning</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 site-grid items-stretch">
+      <article class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 h-full site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">GRC Skills</h3>
+          <span class="font-mono text-mono-sm text-primary">02</span>
+        </header>
+
+        
+
+        <div class="flex flex-wrap gap-2.5">
+          <span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Risk Management</span>
+            <span class="text-mono-sm font-mono text-warning">· Learning</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Compliance Management</span>
+            <span class="text-mono-sm font-mono text-warning">· Learning</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Control Assessment </span>
+            <span class="text-mono-sm font-mono text-warning">· Learning</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Audit Support</span>
+            <span class="text-mono-sm font-mono text-on-surface-variant">· Planned</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Information Security Knowledge</span>
+            <span class="text-mono-sm font-mono text-primary">· Familiar</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Documentation and Reporting</span>
+            <span class="text-mono-sm font-mono text-warning">· Learning</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Stakeholder Management</span>
+            <span class="text-mono-sm font-mono text-on-surface-variant">· Planned</span>
+          </span>
+        </div>
+      </article>
+      <article class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 h-full site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">GRC Frameworks</h3>
+          <span class="font-mono text-mono-sm text-primary">01</span>
+        </header>
+
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between bg-surface border border-outline px-4 py-3 rounded-sm">
+            <span class="font-body text-body-md text-on-surface">ISO/IEC 27001:2022 (ISMS)</span>
+            <span class="font-mono text-label-sm border border-outline px-2 py-0.5 rounded-sm uppercase text-warning">Learning</span>
+          </div>
+          <div class="flex items-center justify-between bg-surface border border-outline px-4 py-3 rounded-sm">
+            <span class="font-body text-body-md text-on-surface">ISO/IEC 42001:2023 (AIMS)</span>
+            <span class="font-mono text-label-sm border border-outline px-2 py-0.5 rounded-sm uppercase text-on-surface-variant">Planned</span>
+          </div>
+          <div class="flex items-center justify-between bg-surface border border-outline px-4 py-3 rounded-sm">
+            <span class="font-body text-body-md text-on-surface">NIST AI Risk Management Framework (AI RMF 1.0)</span>
+            <span class="font-mono text-label-sm border border-outline px-2 py-0.5 rounded-sm uppercase text-on-surface-variant">Planned</span>
+          </div>
+        </div>
+
+        
+      </article>
+      <article class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 h-full site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">Technical &amp; Productivity Tools</h3>
+          <span class="font-mono text-mono-sm text-primary">03</span>
+        </header>
+
+        
+
+        <div class="flex flex-wrap gap-2.5">
+          <span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Google Sheets</span>
+            <span class="text-mono-sm font-mono text-success">· Applied</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Google Docs</span>
+            <span class="text-mono-sm font-mono text-success">· Applied</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>AI-Assisted Research &amp; Documentation</span>
+            <span class="text-mono-sm font-mono text-warning">· Learning</span>
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Canva Premium</span>
+            <span class="text-mono-sm font-mono text-success">· Applied</span>
+          </span>
+        </div>
+      </article>
+      <article class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 h-full site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">Work Approach</h3>
+          <span class="font-mono text-mono-sm text-primary">04</span>
+        </header>
+
+        
+
+        <div class="flex flex-wrap gap-2.5">
+          <span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Risk-based thinking</span>
+            
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Analyzing issues and finding practical solutions</span>
+            
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Task planning and organization as a visual learner</span>
+            
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>Communication and information gathering through structured questions</span>
+            
+          </span><span class="inline-flex items-center gap-2 bg-surface border border-outline px-3 py-2 rounded-sm font-body text-body-sm text-on-surface">
+            <span>“Above all, I’m driven by a strong desire to learn, gain hands-on experience, and grow my career in cybersecurity.”</span>
+            
+          </span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+    
+      
+        
+          
+          
+          
+          
+          
+          <section id="background"
+         class="bg-surface py-12 md:py-section border-b border-outline site-section">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col gap-8 md:gap-12">
+    <div class="flex flex-col gap-2">
+      <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">03 // FOUNDATION &amp; TRAINING</span>
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface">Background &amp; Credentials</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 site-grid items-stretch">
+      <article class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">
+            <span>A. </span><span>Background</span>
+          </h3>
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">school</span>
+        </header>
+
+        <div class="flex flex-col gap-4">
+          <div class="border-l-2 border-outline-variant pl-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-primary uppercase">STUDYING</span>
+            <p class="font-title text-title-md text-on-surface">Grade 12 Senior High School - ICT Strand</p>
+            <p class="font-body text-body-sm text-on-surface-variant">IT in Mobile App and Web Development Program<br>STI College Caloocan</p>
+          </div>
+          <div class="border-l-2 border-outline-variant pl-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-primary uppercase">Technical Foundations</span>
+            
+            <p class="font-body text-body-sm text-on-surface-variant"><ul class="list-disc pl-5 flex flex-col gap-1"><li>Networking Fundamentals</li><li>Self-studied CompTIA Security+ topics</li><li>Foundational knowledge of Java and C# backend development</li><li>AI prompt engineering</li></ul></p>
+          </div>
+          <div class="border-l-2 border-outline-variant pl-4 flex flex-col gap-1">
+            <span class="font-mono text-label-sm text-primary uppercase">Transferable Experience</span>
+            
+            <p class="font-body text-body-sm text-on-surface-variant"><ul class="list-disc pl-5 flex flex-col gap-1"><li>Technical Development: Java, C#, backend logic, and databases.</li><li>Project Coordination &amp; Leadership: Leadership through academic groups and student clubs.</li><li>Documentation &amp; Research: Technical writing and AI-assisted research.</li><li>Problem-Solving: Technical troubleshooting and analysis.</li><li>Business &amp; Technical Alignment: Connecting technical solutions to business needs.</li></ul></p>
+          </div>
+        </div>
+
+        
+      </article>
+      <article class="bg-surface-container-low border border-outline rounded-sm p-6 flex flex-col gap-5 site-card">
+        <header class="flex items-center justify-between border-b border-outline pb-3">
+          <h3 class="font-title text-title-lg text-on-surface uppercase">
+            <span>B. </span><span>Credentials</span>
+          </h3>
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">verified</span>
+        </header>
+
+        
+
+        <ul class="flex flex-col gap-3">
+          <li class="bg-surface border border-outline p-3 rounded-sm flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              
+              <span class="font-title text-title-md text-on-surface">Formal Certifications</span>
+              <span class="font-body text-body-sm text-on-surface-variant">None yet</span>
+            </div>
+            <span class="font-mono text-label-sm text-primary uppercase whitespace-nowrap">None yet</span>
+          </li>
+          <li class="bg-surface border border-outline p-3 rounded-sm flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              
+              <span class="font-title text-title-md text-on-surface">Currently Developing</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Entry-level GRC portfolio and simulated risk register</span>
+            </div>
+            <span class="font-mono text-label-sm text-primary uppercase whitespace-nowrap">In progress</span>
+          </li>
+          <li class="bg-surface border border-outline p-3 rounded-sm flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              
+              <span class="font-title text-title-md text-on-surface">Training / Coursework</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Self-directed study; no formal certification claimed</span>
+            </div>
+            <span class="font-mono text-label-sm text-primary uppercase whitespace-nowrap">Self-study</span>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+          
+          
+          
+          
+          
+          
+          
+          
+        
+      
+    
+      
+        
+          
+          
+          
+          
+          
+          
+          <section id="contact"
+         class="bg-surface py-12 md:py-section site-section">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="lg:col-span-5 flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-sm text-primary uppercase tracking-widest">04 // CONNECT</span>
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg uppercase text-on-surface">Resume &amp; Contact</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">Available for entry-level GRC Analyst, Risk &amp; Compliance Associate, and Security Documentation roles.<br><br>PHILIPPINES | LinkedIn, Sprout HR, and Handshake soon!</p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <a href="mailto:johnmishaelperez@gmail.com"
+           class="flex items-center justify-between bg-surface-container-low border border-outline px-5 py-3.5 rounded-sm text-on-surface hover:border-primary transition-colors site-card">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">mail</span>
+            <span class="font-body text-body-md">johnmishaelperez@gmail.com</span>
+          </span>
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase">Email</span>
+        </a>
+
+        <a href="https://github.com/JohnMishael-Perez" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-between bg-surface-container-low border border-outline px-5 py-3.5 rounded-sm text-on-surface hover:border-primary transition-colors site-card">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">code</span>
+            <span class="font-body text-body-md">github.com/JohnMishael-Perez</span>
+          </span>
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase">GitHub</span>
+        </a>
+
+        
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex items-center">
+      <p class="font-headline text-headline-lg-mobile md:text-headline-lg lg:text-display-lg text-on-surface leading-tight text-balance">
+        Let's protect the value your business works hard to build.
+      </p>
+    </div>
+  </div>
+</section>
+          
+          
+          
+          
+          
+          
+          
+        
+      
+    
+  </main>
+
+  <footer class="bg-surface border-t border-outline py-8">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-12 site-container flex flex-col sm:flex-row items-center justify-between gap-4 text-on-surface-variant">
+    <span class="font-mono text-mono-sm uppercase">JOHN MISHAEL C. PEREZ — GRC ANALYST PORTFOLIO</span>
+    <div class="flex flex-col sm:flex-row items-center gap-3">
+      
+      
+      <span class="font-mono text-mono-sm uppercase inline-flex items-center gap-1.5">
+        <span>2026</span>
+        
+        <span>GOVERNANCE · RISK · COMPLIANCE</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 429 rate-limit response page (LoginRateLimitFilter) */
+.rate-limit-page {
+  background: #151515;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.rate-limit-card {
+  text-align: center;
+  max-width: 28rem;
+  padding: 1.5rem;
+}
+
+.rate-limit-code {
+  color: #FF4D0A;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.rate-limit-title {
+  font-size: 1.75rem;
+  margin: 0.5rem 0;
+}
+
+.rate-limit-text {
+  color: #A0A0A0;
+}
